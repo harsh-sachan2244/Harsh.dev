@@ -44,8 +44,8 @@ const secondaryProjects = [
       'A modern developer portfolio featuring custom orbit animations, glowing particle effects, and responsive section layouts.',
     tech: ['React', 'CSS3', 'Vite'],
     image: portfolio,
-    liveUrl: '#',
-    githubUrl: '#',
+    liveUrl: 'https://harsh-sachan-dev.netlify.app/',
+    githubUrl: 'https://github.com/harsh-sachan2244/Harsh.dev',
   },
   {
     id: '03',
