@@ -1,0 +1,662 @@
+#achievements {
+    width: 100%;
+    min-height: auto;
+    padding: 85px 8% 50px;
+    scroll-margin-top: 75px;
+    color: white;
+    background-color: #020617;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    position: relative;
+    overflow: hidden;
+}
+
+.achievements-header,
+.achievements-container {
+    position: relative;
+    z-index: 1;
+}
+
+.achievements-header {
+    text-align: center;
+}
+
+.achievements-header h2 {
+    font-size: 32px;
+    font-weight: 600;
+    background: linear-gradient(to right, #0052d4, #65c7f7, #9cecfb);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+}
+
+.achievements-subtitle {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #94a3b8;
+    font-size: 15px;
+    margin-top: 8px;
+    letter-spacing: 0.02em;
+}
+
+.achievements-container {
+    width: 100%;
+    max-width: 1020px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+/* ==========================================================================
+   Featured Grant Milestone Card
+   ========================================================================== */
+.grant-card {
+    background: linear-gradient(145deg, #0b1b38, #071329);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 14px 34px rgba(0, 31, 91, 0.45), 0 0 20px rgba(245, 158, 11, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.grant-card::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -15%;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.12), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.grant-card:hover {
+    transform: translateY(-5px);
+    border-color: #fbbf24;
+    box-shadow: 0 0 28px rgba(245, 158, 11, 0.22), 0 16px 36px rgba(0, 31, 91, 0.6);
+}
+
+.grant-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.grant-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 20px;
+    text-transform: uppercase;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.trophy-icon {
+    font-size: 13px;
+    color: #fbbf24;
+}
+
+.grant-amount-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.04em;
+}
+
+.grant-body {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.grant-icon-wrapper {
+    width: 90px;
+    height: 90px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(0, 82, 212, 0.18));
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 20px rgba(245, 158, 11, 0.15);
+}
+
+.grant-main-icon {
+    font-size: 42px;
+    color: #fbbf24;
+    filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.5));
+}
+
+.grant-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.grant-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+    letter-spacing: 0.01em;
+}
+
+.grant-issuer {
+    font-size: 15px;
+    font-weight: 500;
+    color: #65c7f7;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.grant-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #cbd5e1;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 6px 0 12px;
+}
+
+.grant-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.grant-tag {
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* ==========================================================================
+   Certifications Sub-section Header
+   ========================================================================== */
+.cert-section-header {
+    text-align: center;
+    margin-top: 12px;
+    margin-bottom: -6px;
+}
+
+.cert-title-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cert-header-icon {
+    font-size: 24px;
+    color: #65c7f7;
+}
+
+.cert-section-header h3 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #f1f5f9;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.cert-section-header p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+/* ==========================================================================
+   Sleek Typographic Ledger (Option 2 - Linear / Vercel Style)
+   ========================================================================== */
+.cert-ledger {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(101, 199, 247, 0.16);
+}
+
+.cert-ledger-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 18px;
+    border-bottom: 1px solid rgba(101, 199, 247, 0.12);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 12px;
+    outline: none;
+    user-select: none;
+}
+
+.cert-ledger-row:hover {
+    background: linear-gradient(90deg, rgba(14, 35, 71, 0.45) 0%, rgba(10, 24, 52, 0.2) 100%);
+    border-bottom-color: rgba(101, 199, 247, 0.3);
+    transform: translateX(4px);
+}
+
+.cert-ledger-row:focus-visible {
+    border-color: #65c7f7;
+    box-shadow: 0 0 16px rgba(101, 199, 247, 0.25);
+}
+
+/* Left Column: Metadata & Details */
+.ledger-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ledger-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ledger-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 2px 0 0;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+}
+
+.cert-ledger-row:hover .ledger-title {
+    color: #65c7f7;
+}
+
+.ledger-issuer {
+    font-size: 12.5px;
+    color: #94a3b8;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.ledger-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.ledger-skill-tag {
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.2s ease;
+}
+
+.cert-ledger-row:hover .ledger-skill-tag {
+    color: #e0f2fe;
+    background: rgba(14, 165, 233, 0.12);
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+/* Right Column: View Badge */
+.ledger-right {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.ledger-view-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 15px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #94a3b8;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(101, 199, 247, 0.24);
+    border-radius: 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    transition: all 0.25s ease;
+}
+
+.ledger-arrow-icon {
+    font-size: 15px;
+    transition: transform 0.25s ease;
+}
+
+.cert-ledger-row:hover .ledger-view-badge {
+    color: #65c7f7;
+    background: rgba(101, 199, 247, 0.15);
+    border-color: #65c7f7;
+    box-shadow: 0 0 14px rgba(101, 199, 247, 0.3);
+}
+
+.cert-ledger-row:hover .ledger-arrow-icon {
+    transform: translate(2px, -2px);
+}
+
+/* Issuer Badges */
+.cert-issuer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-radius: 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.badge-aws {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.badge-infosys {
+    color: #38bdf8;
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(14, 165, 233, 0.35);
+}
+
+.badge-ibm {
+    color: #a5b4fc;
+    background: rgba(129, 140, 248, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.35);
+}
+
+.badge-softskills {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.cert-brand-icon {
+    font-size: 14px;
+}
+
+.icon-aws { color: #f59e0b; }
+.icon-infosys { color: #0284c7; }
+.icon-ibm { color: #818cf8; }
+.icon-softskills { color: #10b981; }
+
+.cert-verified-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #34d399;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.04em;
+}
+
+.check-icon {
+    font-size: 13px;
+}
+
+/* ==========================================================================
+   Certificate Modal Lightbox
+   ========================================================================== */
+.cert-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    animation: fadeInModal 0.25s ease;
+}
+
+@keyframes fadeInModal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cert-modal-container {
+    background: linear-gradient(145deg, #0b1b38, #071329);
+    border: 1px solid rgba(101, 199, 247, 0.4);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 820px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 30px rgba(101, 199, 247, 0.2);
+    overflow: hidden;
+    animation: popInModal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popInModal {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.cert-modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(101, 199, 247, 0.2);
+    background: rgba(2, 6, 23, 0.4);
+}
+
+.cert-modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cert-modal-issuer-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #65c7f7;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.cert-modal-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.cert-modal-issuer {
+    font-size: 13px;
+    color: #94a3b8;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    margin: 0;
+}
+
+.cert-modal-close {
+    background: rgba(14, 39, 78, 0.8);
+    border: 1px solid rgba(101, 199, 247, 0.35);
+    color: #cbd5e1;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    margin-left: 16px;
+}
+
+.cert-modal-close:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #f87171;
+    transform: rotate(90deg);
+}
+
+.cert-modal-img-wrap {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #020617;
+}
+
+.cert-modal-img-wrap img {
+    max-width: 100%;
+    max-height: 65vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+/* ==========================================================================
+   Responsive Media Queries
+   ========================================================================== */
+@media (max-width: 900px) {
+    #achievements {
+        padding: 75px 6% 45px;
+        gap: 28px;
+    }
+
+    .cert-ledger-row {
+        padding: 18px 12px;
+    }
+
+    .grant-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 680px) {
+    #achievements {
+        padding: 60px 5% 35px;
+        gap: 24px;
+    }
+
+    .grant-card {
+        padding: 20px;
+    }
+
+    .grant-body {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .grant-icon-wrapper {
+        width: 65px;
+        height: 65px;
+    }
+
+    .grant-main-icon {
+        font-size: 30px;
+    }
+
+    .grant-title {
+        font-size: 19px;
+    }
+
+    .cert-ledger-row {
+        padding: 15px 4px;
+        gap: 12px;
+        border-radius: 8px;
+    }
+
+    .cert-ledger-row:hover {
+        transform: none;
+        background: transparent;
+    }
+
+    .cert-ledger-row:active {
+        background: rgba(101, 199, 247, 0.08);
+    }
+
+    .ledger-meta-row {
+        gap: 8px;
+    }
+
+    .ledger-title {
+        font-size: 14.5px;
+        line-height: 1.35;
+    }
+
+    .ledger-issuer {
+        font-size: 11.5px;
+    }
+
+    .ledger-skills {
+        gap: 4px;
+    }
+
+    .ledger-skill-tag {
+        font-size: 10.5px;
+        padding: 2px 7px;
+    }
+
+    .ledger-view-badge {
+        padding: 5px 10px;
+        font-size: 11.5px;
+    }
+
+    .cert-modal-container {
+        max-height: 85vh;
+    }
+
+    .cert-modal-top {
+        padding: 16px;
+    }
+
+    .cert-modal-title {
+        font-size: 15px;
+    }
+}

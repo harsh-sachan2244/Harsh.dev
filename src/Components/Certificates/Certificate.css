@@ -1,0 +1,178 @@
+#certificate {
+    width: 100%;
+    min-height: 100vh;
+    padding: 120px 10%;
+    color: white;
+    background-color: #020617;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+#certificate h1,
+.certificate-grid {
+    position: relative;
+    z-index: 1;
+}
+
+#certificate h1 {
+    margin: 0;
+    text-align: center;
+    background: linear-gradient(to right, #0052d4, #65c7f7, #9cecfb);
+    background-clip: text;
+    color: transparent;
+}
+
+.certificate-grid {
+    width: min(900px, 100%);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+    gap: 30px;
+    align-items: center;
+}
+
+.certificate-box {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: 220px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #0b1b38, #071329);
+    border-radius: 18px;
+    border: 1px solid rgba(101, 199, 247, 0.45);
+    box-shadow: inset 0 0 16px rgba(40, 164, 255, 0.14), 0 14px 34px rgba(0, 31, 91, 0.45);
+    overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.certificate-box::before,
+.certificate-box::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(48, 140, 255, 0.4);
+}
+
+.certificate-box::before {
+    width: 170%;
+    height: 60%;
+    top: -30%;
+    left: -35%;
+}
+
+.certificate-box::after {
+    width: 70%;
+    height: 180%;
+    right: -10%;
+    top: -40%;
+    border-color: rgba(136, 72, 255, 0.35);
+}
+
+.certificate-box:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: #65c7f7;
+    box-shadow: 0 0 22px rgba(54, 196, 255, 0.45), 0 16px 34px rgba(0, 31, 91, 0.65);
+}
+
+.certificate-title {
+    color: #d9f5ff;
+    font-size: 16px;
+    font-weight: 600;
+    z-index: 2;
+    text-align: center;
+    transition: opacity 0.3s ease;
+}
+
+.certificate-hover {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(110%);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.certificate-hover img {
+    width: 80%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.certificate-box:hover .certificate-hover {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.certificate-box:hover .certificate-title {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.certificate-box:nth-child(1) {
+    animation: floatLeft 3s ease-in-out infinite;
+}
+
+.certificate-box:nth-child(2) {
+    animation: floatRight 3.6s ease-in-out infinite;
+}
+
+.certificate-box:nth-child(3) {
+    animation: floatUp 2.8s ease-in-out infinite;
+}
+
+.certificate-box:nth-child(4) {
+    animation: floatDown 4s ease-in-out infinite;
+}
+
+@keyframes floatLeft {
+    50% { transform: translateY(-10px) translateX(-6px); }
+}
+
+@keyframes floatRight {
+    50% { transform: translateY(10px) translateX(6px); }
+}
+
+@keyframes floatUp {
+    50% { transform: translateY(-14px); }
+}
+
+@keyframes floatDown {
+    50% { transform: translateY(12px); }
+}
+
+@media (max-width: 900px) {
+    .certificate-grid {
+        grid-template-columns: repeat(2, minmax(210px, 1fr));
+        gap: 20px;
+    }
+
+    .certificate-box {
+        max-width: 280px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 600px) {
+    #certificate {
+        padding: 80px 24px;
+    }
+
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate-box {
+        max-width: 100%;
+        height: 180px;
+    }
+}
