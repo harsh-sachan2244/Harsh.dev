@@ -14,7 +14,8 @@ function Nav() {
   }
 
   return (
-    <nav>
+    <nav className="nav-bar">
+      {/* Brand Logo on the left */}
       <Link
         to="home"
         smooth={true}
@@ -30,29 +31,54 @@ function Nav() {
           <span className="logo-bracket logo-bracket-right">&gt;</span>
         </div>
       </Link>
+
+      {/* Nav Menu Items on the right */}
       <ul className="desktopmenu">
-        <Link to="home" activeClass="active" spy={true} smooth={true} duration={600} offset={-70}> <li>Home</li></Link>
-        <Link to="about" activeClass="active" spy={true} smooth={true} duration={600} offset={-70}> <li>About</li></Link>
-        <Link to="achievements" activeClass="active" spy={true} smooth={true} duration={600} offset={-70}> <li>Achievements</li></Link>
-        <Link to="projects" activeClass="active" spy={true} smooth={true} duration={600} offset={-70}> <li>Projects</li></Link>
-        <Link to="contact" activeClass="active" spy={true} smooth={true} duration={600} offset={-70}> <li>Contact</li></Link>
+        <Link to="home" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+          <li>Home</li>
+        </Link>
+        <Link to="about" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+          <li>About</li>
+        </Link>
+        <Link to="achievements" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+          <li>Achievements</li>
+        </Link>
+        <Link to="projects" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+          <li>Projects</li>
+        </Link>
+        <Link to="contact" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+          <li>Contact</li>
+        </Link>
       </ul>
 
+      {/* Mobile Hamburger toggle button */}
       <div
         className={`hamburger ${isOpen ? 'activeham' : ''}`}
         onClick={toggleMenu}
+        aria-label="Toggle navigation menu"
       >
         <div className="ham"></div>
         <div className="ham"></div>
         <div className="ham"></div>
       </div>
 
+      {/* Mobile Dropdown Menu */}
       <ul className={`mobilemenu ${isOpen ? 'activemobile' : ''}`}>
-        <Link to="home" activeClass="active" spy={true} smooth={true} duration={600} offset={-70} onClick={closeMenu}> <li>Home</li></Link>
-        <Link to="about" activeClass="active" spy={true} smooth={true} duration={600} offset={-70} onClick={closeMenu}> <li>About</li></Link>
-        <Link to="achievements" activeClass="active" spy={true} smooth={true} duration={600} offset={-70} onClick={closeMenu}> <li>Achievements</li></Link>
-        <Link to="projects" activeClass="active" spy={true} smooth={true} duration={600} offset={-70} onClick={closeMenu}> <li>Projects</li></Link>
-        <Link to="contact" activeClass="active" spy={true} smooth={true} duration={600} offset={-70} onClick={closeMenu}> <li>Contact</li></Link>
+        <Link to="home" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+          <li>Home</li>
+        </Link>
+        <Link to="about" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+          <li>About</li>
+        </Link>
+        <Link to="achievements" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+          <li>Achievements</li>
+        </Link>
+        <Link to="projects" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+          <li>Projects</li>
+        </Link>
+        <Link to="contact" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+          <li>Contact</li>
+        </Link>
       </ul>
     </nav>
   )

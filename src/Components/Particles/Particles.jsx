@@ -4,7 +4,8 @@ import './Particles.css'
 function Particles() {
   return (
     <div className="hero-background" aria-hidden="true">
-      <div className="dot-grid"></div>
+      <div className="tech-grid"></div>
+      <div className="tech-scan-line"></div>
 
       <span className="particle p1"></span>
       <span className="particle p2"></span>
@@ -19,6 +20,7 @@ function Particles() {
 
       <div className="glow-orb orb1"></div>
       <div className="glow-orb orb2"></div>
+      <div className="glow-orb orb3"></div>
     </div>
   )
 }

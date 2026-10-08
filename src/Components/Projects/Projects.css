@@ -4,7 +4,7 @@
     padding: 85px 8% 50px;
     scroll-margin-top: 75px;
     color: white;
-    background-color: #020617;
+    background-color: transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -25,8 +25,8 @@
 
 .projects-header h2 {
     font-size: 32px;
-    font-weight: 600;
-    background: linear-gradient(to right, #0052d4, #65c7f7, #9cecfb);
+    font-weight: 700;
+    background: linear-gradient(120deg, #f8fafc 0%, #c084fc 35%, #818cf8 68%, #38bdf8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -60,9 +60,9 @@
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
-    color: #65c7f7;
-    background: rgba(101, 199, 247, 0.12);
-    border: 1px solid rgba(101, 199, 247, 0.35);
+    color: #c084fc;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.35);
     border-radius: 20px;
     text-transform: uppercase;
     font-family: 'Space Grotesk', sans-serif;
@@ -138,8 +138,8 @@
 
 .featured-project-card:hover {
     transform: translateY(-6px);
-    border-color: #65c7f7;
-    box-shadow: 0 0 28px rgba(54, 196, 255, 0.3), 0 16px 36px rgba(0, 31, 91, 0.6);
+    border-color: rgba(192, 132, 252, 0.55);
+    box-shadow: 0 0 28px rgba(168, 85, 247, 0.25), 0 16px 36px rgba(0, 0, 0, 0.6);
 }
 
 .featured-project-card:hover .project-image-container img {
@@ -172,7 +172,7 @@
 .project-number {
     font-size: 12px;
     font-weight: 600;
-    color: #38bdf8;
+    color: #c084fc;
     letter-spacing: 0.15em;
     font-family: 'Space Grotesk', sans-serif;
 }
@@ -188,7 +188,7 @@
 .project-subtitle {
     font-size: 16px;
     font-weight: 500;
-    background: linear-gradient(to right, #65c7f7, #9cecfb);
+    background: linear-gradient(90deg, #c084fc, #38bdf8);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -218,9 +218,9 @@
     padding: 5px 12px;
     font-size: 12px;
     font-weight: 500;
-    color: #dbeeff;
-    background: rgba(14, 39, 78, 0.7);
-    border: 1px solid rgba(101, 199, 247, 0.3);
+    color: #e2e8f0;
+    background: rgba(30, 27, 75, 0.6);
+    border: 1px solid rgba(168, 85, 247, 0.28);
     border-radius: 6px;
     font-family: 'Space Grotesk', sans-serif;
     transition: all 0.2s ease;
@@ -232,8 +232,9 @@
 }
 
 .tech-tag:hover {
-    border-color: #65c7f7;
-    background: rgba(101, 199, 247, 0.18);
+    border-color: #38bdf8;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.15);
 }
 
 /* Action Buttons */
@@ -260,28 +261,30 @@
 }
 
 .btn-primary {
-    background: #65c7f7;
-    color: #020617;
-    border: 1px solid #65c7f7;
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #38bdf8 100%);
+    color: #ffffff;
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
 }
 
 .btn-primary:hover {
     background: transparent;
-    color: #65c7f7;
-    box-shadow: 0 0 16px rgba(101, 199, 247, 0.45);
+    color: #c084fc;
+    border-color: #c084fc;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
 }
 
 .btn-secondary {
-    background: rgba(11, 27, 56, 0.85);
+    background: rgba(30, 27, 75, 0.7);
     color: #e2e8f0;
-    border: 1px solid rgba(101, 199, 247, 0.4);
+    border: 1px solid rgba(168, 85, 247, 0.35);
 }
 
 .btn-secondary:hover {
-    border-color: #65c7f7;
-    color: #65c7f7;
-    background: rgba(101, 199, 247, 0.15);
-    box-shadow: 0 0 14px rgba(101, 199, 247, 0.25);
+    border-color: #38bdf8;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.3);
 }
 
 /* Secondary Projects Grid (Projects 02 & 03) */
@@ -306,8 +309,8 @@
 
 .secondary-project-card:hover {
     transform: translateY(-6px);
-    border-color: #65c7f7;
-    box-shadow: 0 0 24px rgba(54, 196, 255, 0.25), 0 14px 32px rgba(0, 31, 91, 0.5);
+    border-color: rgba(192, 132, 252, 0.5);
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.25), 0 14px 32px rgba(0, 0, 0, 0.5);
 }
 
 .secondary-project-card:hover .project-image-container img {

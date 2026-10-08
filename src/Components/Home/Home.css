@@ -8,7 +8,7 @@
     display: flex;
     position: relative;
     overflow: hidden;
-    background-color: #020617;
+    background-color: transparent;
     scroll-margin-top: 75px;
 }
 
@@ -92,12 +92,12 @@
     font-weight: 800;
     line-height: 1.08;
     margin: 0;
-    background: linear-gradient(135deg, #ffffff 10%, #65c7f7 60%, #0052d4 100%);
+    background: linear-gradient(120deg, #f8fafc 0%, #c084fc 35%, #818cf8 68%, #38bdf8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     letter-spacing: 0.02em;
-    filter: drop-shadow(0 4px 20px rgba(0, 82, 212, 0.35));
+    filter: drop-shadow(0 4px 20px rgba(168, 85, 247, 0.35));
 }
 
 /* Dynamic Role Line */
@@ -115,9 +115,12 @@
 }
 
 .hero-role-text {
-    color: #65c7f7;
+    background: linear-gradient(90deg, #c084fc 0%, #818cf8 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    text-shadow: 0 0 16px rgba(101, 199, 247, 0.45);
+    font-weight: 700;
 }
 
 /* Description */
@@ -143,22 +146,23 @@
     align-items: center;
     gap: 9px;
     padding: 13px 26px;
-    background: #65c7f7;
-    color: #020617;
-    border: 1px solid #65c7f7;
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #38bdf8 100%);
+    color: #ffffff;
+    border: 1px solid rgba(168, 85, 247, 0.5);
     border-radius: 25px;
     font-size: 15px;
     font-weight: 700;
     font-family: 'Plus Jakarta Sans', sans-serif;
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 0 20px rgba(101, 199, 247, 0.4);
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);
 }
 
 .hero-connect-btn:hover {
     background: transparent;
-    color: #65c7f7;
-    box-shadow: 0 0 28px rgba(101, 199, 247, 0.65);
+    color: #c084fc;
+    border-color: #c084fc;
+    box-shadow: 0 0 28px rgba(168, 85, 247, 0.7);
     transform: translateY(-2px);
 }
 
@@ -171,9 +175,9 @@
     align-items: center;
     gap: 9px;
     padding: 13px 24px;
-    background: rgba(11, 27, 56, 0.75);
+    background: rgba(30, 27, 75, 0.65);
     color: #e2e8f0;
-    border: 1px solid rgba(101, 199, 247, 0.35);
+    border: 1px solid rgba(168, 85, 247, 0.35);
     border-radius: 25px;
     font-size: 15px;
     font-weight: 600;
@@ -184,11 +188,11 @@
 }
 
 .hero-projects-btn:hover {
-    border-color: #65c7f7;
-    color: #65c7f7;
-    background: rgba(101, 199, 247, 0.1);
+    border-color: #38bdf8;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
     transform: translateY(-2px);
-    box-shadow: 0 0 20px rgba(101, 199, 247, 0.2);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
 }
 
 .btn-icon-right {
@@ -220,9 +224,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
 }
 
-/* Framed hero image box with continuous revolving border */
+
+/* Framed hero image box with continuous revolving border (Rounded Rectangle) */
 .hero-img-box {
     position: relative;
     width: 320px;
@@ -233,8 +239,24 @@
     justify-content: center;
     overflow: hidden;
     padding: 3px;
-    box-shadow: 0 0 35px rgba(0, 82, 212, 0.35), 0 20px 45px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.35), 0 20px 45px rgba(0, 0, 0, 0.6);
     z-index: 2;
+    animation: heroBoxFloat 6s ease-in-out infinite;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.hero-img-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 45px rgba(168, 85, 247, 0.5), 0 25px 50px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes heroBoxFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 /* Continuous revolving gradient border */
@@ -246,11 +268,11 @@
     background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        #0052d4 60deg,
-        #65c7f7 120deg,
-        #9cecfb 180deg,
-        #0052d4 240deg,
-        #65c7f7 300deg,
+        #a855f7 60deg,
+        #6366f1 120deg,
+        #38bdf8 180deg,
+        #34d399 240deg,
+        #a855f7 300deg,
         transparent 360deg
     );
     animation: rotateBorder 4s linear infinite;
@@ -261,11 +283,13 @@
     content: '';
     position: absolute;
     inset: -6px;
+    border-radius: 28px;
     background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        #0052d4 70deg,
-        #65c7f7 140deg,
+        #a855f7 70deg,
+        #38bdf8 140deg,
+        #34d399 220deg,
         transparent 360deg
     );
     filter: blur(20px);
@@ -309,118 +333,6 @@
     transform: scale(1.04);
 }
 
-/* Floating Glassmorphic Chips */
-.hero-float-chip {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 16px;
-    background: linear-gradient(135deg, rgba(11, 27, 56, 0.9), rgba(7, 19, 41, 0.95));
-    border: 1px solid rgba(101, 199, 247, 0.35);
-    border-radius: 16px;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(101, 199, 247, 0.15);
-    z-index: 4;
-    transition: all 0.3s ease;
-    pointer-events: auto;
-}
-
-.hero-float-chip:hover {
-    border-color: #65c7f7;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(101, 199, 247, 0.35);
-    transform: scale(1.05);
-}
-
-/* Chip 1: AI Specialization */
-.chip-ai {
-    top: -12px;
-    left: -48px;
-    animation: floatChip1 5s ease-in-out infinite alternate;
-}
-
-/* Chip 2: Seed Grant */
-.chip-grant {
-    bottom: 22px;
-    right: -48px;
-    animation: floatChip2 6s ease-in-out infinite alternate;
-}
-
-/* Chip 3: Full Stack */
-.chip-dev {
-    bottom: -18px;
-    left: -28px;
-    animation: floatChip3 5.5s ease-in-out infinite alternate;
-}
-
-@keyframes floatChip1 {
-    0% {
-        transform: translateY(0);
-    }
-    100% {
-        transform: translateY(-10px);
-    }
-}
-
-@keyframes floatChip2 {
-    0% {
-        transform: translateY(0);
-    }
-    100% {
-        transform: translateY(10px);
-    }
-}
-
-@keyframes floatChip3 {
-    0% {
-        transform: translateY(0);
-    }
-    100% {
-        transform: translateY(-8px);
-    }
-}
-
-.chip-icon-box {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: rgba(101, 199, 247, 0.14);
-    border: 1px solid rgba(101, 199, 247, 0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    color: #65c7f7;
-    flex-shrink: 0;
-}
-
-.chip-grant .chip-icon-box {
-    background: rgba(56, 189, 248, 0.18);
-    border-color: rgba(56, 189, 248, 0.5);
-    color: #38bdf8;
-}
-
-.chip-text {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-}
-
-.chip-subtitle {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #94a3b8;
-    font-weight: 600;
-}
-
-.chip-title {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #f8fafc;
-    white-space: nowrap;
-}
-
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================= */
@@ -430,16 +342,9 @@
         padding: 90px 30px 40px 6%;
     }
 
-    .chip-ai {
-        left: -20px;
-    }
-
-    .chip-grant {
-        right: -20px;
-    }
-
-    .chip-dev {
-        left: -10px;
+    .hero-img-box {
+        width: 280px;
+        height: 350px;
     }
 }
 
@@ -452,7 +357,7 @@
         flex-direction: column-reverse; /* image on top, text below */
         justify-content: flex-start;
         align-items: center;
-        gap: 20px;
+        gap: 24px;
     }
 
     .righthome {
@@ -462,7 +367,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        padding: 10px 20px 0; /* positioned high up to eliminate empty space */
+        padding: 15px 20px 0;
     }
 
     .hero-img-box {
@@ -478,41 +383,6 @@
     .hero-img-inner img {
         width: 92%;
         max-height: 95%;
-    }
-
-    /* Keep chips compact and anchored cleanly on mobile */
-    .hero-float-chip {
-        padding: 7px 12px;
-        gap: 8px;
-        border-radius: 12px;
-    }
-
-    .chip-icon-box {
-        width: 28px;
-        height: 28px;
-        font-size: 15px;
-    }
-
-    .chip-title {
-        font-size: 11px;
-    }
-
-    .chip-subtitle {
-        font-size: 9px;
-    }
-
-    .chip-ai {
-        top: -10px;
-        left: -25px;
-    }
-
-    .chip-grant {
-        bottom: 10px;
-        right: -25px;
-    }
-
-    .chip-dev {
-        display: none; /* hide 3rd chip to prevent clutter on small screens */
     }
 
     .lefthome {
@@ -543,5 +413,17 @@
 
     .hero-cta-group {
         justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-img-box {
+        width: 195px;
+        height: 245px;
+        border-radius: 18px;
+    }
+
+    .hero-img-inner {
+        border-radius: 15px;
     }
 }

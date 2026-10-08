@@ -86,11 +86,11 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #65c7f7;
-    background: rgba(101, 199, 247, 0.12);
-    border: 1px solid rgba(101, 199, 247, 0.3);
+    color: #c084fc;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.35);
     border-radius: 20px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Space Grotesk', monospace, sans-serif;
 }
 
 .connect-ist-badge {
@@ -131,7 +131,7 @@
 .connect-modal-header h2 {
     font-size: 26px;
     font-weight: 700;
-    background: linear-gradient(to right, #0052d4, #65c7f7, #9cecfb);
+    background: linear-gradient(120deg, #f8fafc 0%, #c084fc 35%, #818cf8 68%, #38bdf8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -222,9 +222,9 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: #65c7f7;
-    box-shadow: 0 0 14px rgba(101, 199, 247, 0.35);
-    background: #040c20;
+    border-color: #c084fc;
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
+    background: #090c20;
 }
 
 .form-group input::placeholder,
@@ -245,22 +245,23 @@
     gap: 8px;
     padding: 13px 24px;
     margin-top: 6px;
-    background: #65c7f7;
-    color: #020617;
-    border: 1px solid #65c7f7;
+    background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #38bdf8 100%);
+    color: #ffffff;
+    border: 1px solid rgba(168, 85, 247, 0.5);
     border-radius: 10px;
     font-size: 14.5px;
     font-weight: 700;
     font-family: 'Plus Jakarta Sans', sans-serif;
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 0 20px rgba(101, 199, 247, 0.4);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
 }
 
 .connect-submit-btn:hover:not(:disabled) {
     background: transparent;
-    color: #65c7f7;
-    box-shadow: 0 0 24px rgba(101, 199, 247, 0.6);
+    color: #c084fc;
+    border-color: #c084fc;
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.65);
 }
 
 .connect-submit-btn:disabled {

@@ -6,7 +6,7 @@ import { FaCss3Alt, FaHtml5 } from 'react-icons/fa6'
 import { TbBrain } from 'react-icons/tb'
 import Particles from '../Particles/Particles'
 import sentrivision from '../../assets/sentrivision.png'
-import portfolio from '../../assets/portfolio.png'
+import walletwave from '../../assets/walletwave.png'
 import game from '../../assets/game.png'
 
 const techIcons = {
@@ -36,17 +36,17 @@ const featuredProject = {
 
 const secondaryProjects = [
   {
-    id: '02',
-    badge: 'PROJECT 02',
-    title: 'Portfolio',
-    subtitle: 'Personal Portfolio Website',
-    description:
-      'A modern developer portfolio featuring custom orbit animations, glowing particle effects, and responsive section layouts.',
-    tech: ['React', 'CSS3', 'Vite'],
-    image: portfolio,
-    liveUrl: 'https://harsh-sachan-dev.netlify.app/',
-    githubUrl: 'https://github.com/harsh-sachan2244/Harsh.dev',
-  },
+  id: '03',
+  badge: 'PROJECT 02',
+  title: 'WalletWave',
+  subtitle: 'Personal Finance & Expense Tracker',
+  description:
+    'A full-stack MERN expense tracker that helps users manage income and expenses, view financial summaries, and securely track their transactions.',
+  tech: ['React', 'Node.js', 'Express', 'MongoDB'],
+  image: walletwave,
+  liveUrl: 'https://walletwave-lovat.vercel.app',
+  githubUrl: 'https://github.com/harsh-sachan2244/WalletWave',
+},
   {
     id: '03',
     badge: 'PROJECT 03',

@@ -8,10 +8,7 @@ import ConnectModal from '../ConnectModal/ConnectModal'
 import {
   FiSend,
   FiArrowRight,
-  FiAward,
-  FiCode,
 } from 'react-icons/fi'
-import { TbBrain } from 'react-icons/tb'
 
 function Home() {
   const [isConnectOpen, setIsConnectOpen] = useState(false)
@@ -33,7 +30,6 @@ function Home() {
           </div>
 
           <div className="hero-role-line">
-            
             <span className="hero-role-text">
               <TypeAnimation
                 sequence={[
@@ -81,39 +77,6 @@ function Home() {
 
       <div className="righthome">
         <div className="hero-visual-wrapper">
-          {/* Floating badge 1: AI */}
-          <div className="hero-float-chip chip-ai">
-            <div className="chip-icon-box">
-              <TbBrain />
-            </div>
-            <div className="chip-text">
-              <span className="chip-subtitle">Specialization</span>
-              <span className="chip-title">CSE (AI)</span>
-            </div>
-          </div>
-
-          {/* Floating badge 2: Seed Fund */}
-          <div className="hero-float-chip chip-grant">
-            <div className="chip-icon-box">
-              <FiAward />
-            </div>
-            <div className="chip-text">
-              <span className="chip-subtitle">Milestone</span>
-              <span className="chip-title">₹25K Seed Grant</span>
-            </div>
-          </div>
-
-          {/* Floating badge 3: Full Stack */}
-          <div className="hero-float-chip chip-dev">
-            <div className="chip-icon-box">
-              <FiCode />
-            </div>
-            <div className="chip-text">
-              <span className="chip-subtitle">Focus</span>
-              <span className="chip-title">Full Stack Web</span>
-            </div>
-          </div>
-
           <div className="hero-img-box">
             <div className="hero-img-inner">
               <img src={man} alt="Harsh Sachan" className="man" />

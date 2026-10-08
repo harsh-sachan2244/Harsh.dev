@@ -4,7 +4,7 @@
     padding: 85px 8% 50px;
     scroll-margin-top: 75px;
     color: white;
-    background-color: #020617;
+    background-color: transparent;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -25,8 +25,8 @@
 
 .achievements-header h2 {
     font-size: 32px;
-    font-weight: 600;
-    background: linear-gradient(to right, #0052d4, #65c7f7, #9cecfb);
+    font-weight: 700;
+    background: linear-gradient(120deg, #f8fafc 0%, #c084fc 35%, #818cf8 68%, #38bdf8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -170,8 +170,8 @@
 
 .grant-issuer {
     font-size: 15px;
-    font-weight: 500;
-    color: #65c7f7;
+    font-weight: 600;
+    color: #c084fc;
     font-family: 'Plus Jakarta Sans', sans-serif;
     margin: 0;
 }
@@ -218,7 +218,7 @@
 
 .cert-header-icon {
     font-size: 24px;
-    color: #65c7f7;
+    color: #a855f7;
 }
 
 .cert-section-header h3 {
@@ -243,7 +243,7 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    border-top: 1px solid rgba(101, 199, 247, 0.16);
+    border-top: 1px solid rgba(168, 85, 247, 0.22);
 }
 
 .cert-ledger-row {
@@ -253,7 +253,7 @@
     justify-content: space-between;
     gap: 20px;
     padding: 22px 18px;
-    border-bottom: 1px solid rgba(101, 199, 247, 0.12);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.15);
     cursor: pointer;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     border-radius: 12px;
@@ -262,14 +262,14 @@
 }
 
 .cert-ledger-row:hover {
-    background: linear-gradient(90deg, rgba(14, 35, 71, 0.45) 0%, rgba(10, 24, 52, 0.2) 100%);
-    border-bottom-color: rgba(101, 199, 247, 0.3);
+    background: linear-gradient(90deg, rgba(30, 27, 75, 0.45) 0%, rgba(15, 23, 42, 0.2) 100%);
+    border-bottom-color: rgba(168, 85, 247, 0.35);
     transform: translateX(4px);
 }
 
 .cert-ledger-row:focus-visible {
-    border-color: #65c7f7;
-    box-shadow: 0 0 16px rgba(101, 199, 247, 0.25);
+    border-color: #c084fc;
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
 }
 
 /* Left Column: Metadata & Details */
@@ -299,7 +299,7 @@
 }
 
 .cert-ledger-row:hover .ledger-title {
-    color: #65c7f7;
+    color: #c084fc;
 }
 
 .ledger-issuer {
@@ -329,9 +329,9 @@
 }
 
 .cert-ledger-row:hover .ledger-skill-tag {
-    color: #e0f2fe;
-    background: rgba(14, 165, 233, 0.12);
-    border-color: rgba(56, 189, 248, 0.35);
+    color: #f8fafc;
+    background: rgba(168, 85, 247, 0.15);
+    border-color: rgba(168, 85, 247, 0.4);
 }
 
 /* Right Column: View Badge */
@@ -350,7 +350,7 @@
     font-weight: 600;
     color: #94a3b8;
     background: rgba(15, 23, 42, 0.65);
-    border: 1px solid rgba(101, 199, 247, 0.24);
+    border: 1px solid rgba(168, 85, 247, 0.25);
     border-radius: 20px;
     font-family: 'Plus Jakarta Sans', sans-serif;
     transition: all 0.25s ease;
@@ -362,10 +362,10 @@
 }
 
 .cert-ledger-row:hover .ledger-view-badge {
-    color: #65c7f7;
-    background: rgba(101, 199, 247, 0.15);
-    border-color: #65c7f7;
-    box-shadow: 0 0 14px rgba(101, 199, 247, 0.3);
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.35));
+    border-color: #a855f7;
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
 }
 
 .cert-ledger-row:hover .ledger-arrow-icon {

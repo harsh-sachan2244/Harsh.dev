@@ -10,227 +10,192 @@ import {
   SiFigma,
   SiMongodb,
   SiLeetcode,
+  SiGit,
+  SiExpress,
+  SiCplusplus,
 } from 'react-icons/si'
 import {
   FaJava,
   FaGraduationCap,
-  FaBookBookmark,
   FaCalendarDays,
   FaHtml5,
 } from 'react-icons/fa6'
-import { FiCode, FiCpu, FiLayout, FiBriefcase, FiGlobe, FiCalendar } from 'react-icons/fi'
+import {
+  FiBriefcase,
+  FiGlobe,
+  FiCalendar,
+} from 'react-icons/fi'
 import { VscVscode } from 'react-icons/vsc'
 import './About.css'
 import Particles from '../Particles/Particles'
+
+const skillsList = [
+  { name: 'React', icon: SiReact, color: '#61dafb' },
+  { name: 'JavaScript', icon: SiJavascript, color: '#f7df1e' },
+  { name: 'Node.js', icon: SiNodedotjs, color: '#68a063' },
+  { name: 'Python', icon: SiPython, color: '#38bdf8' },
+  { name: 'Java', icon: FaJava, color: '#f97316' },
+  { name: 'C++', icon: SiCplusplus, color: '#818cf8' },
+  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#38bdf8' },
+  { name: 'MongoDB', icon: SiMongodb, color: '#22c55e' },
+  { name: 'MySQL', icon: SiMysql, color: '#0284c7' },
+  { name: 'Express.js', icon: SiExpress, color: '#e2e8f0' },
+  { name: 'Figma', icon: SiFigma, color: '#a855f7' },
+  { name: 'Git', icon: SiGit, color: '#f43f5e' },
+  { name: 'GitHub', icon: SiGithub, color: '#f1f5f9' },
+  { name: 'VS Code', icon: VscVscode, color: '#3b82f6' },
+  { name: 'HTML5', icon: FaHtml5, color: '#ea580c' },
+  { name: 'LeetCode', icon: SiLeetcode, color: '#f59e0b' },
+]
 
 function About() {
   return (
     <div id="about">
       <Particles />
 
-      <div className="leftabout">
-        <div className="about-header">
-          <h2>About Me</h2>
-          <p className="about-text">
-            I'm a Computer Science & Engineering (AI) student passionate about
-            architecting intelligent systems and crafting high-performance web experiences.
-            I thrive at the intersection of robust backend logic, sleek user interfaces,
-            and data-driven problem solving.
+      <div className="about-container">
+        {/* Top Header Section */}
+        <div className="about-header-section">
+          <div className="about-badge">
+            <span className="badge-pulse-dot"></span>
+            <span>// PROFILE & BACKGROUND</span>
+          </div>
+
+          <h2 className="about-main-title">
+            Architecting Scalable Systems & AI Solutions
+          </h2>
+
+          <p className="about-bio">
+            I'm a Computer Science & Engineering (AI) student passionate about developing intelligent,
+            resilient software systems and high-performance digital products. I thrive at the nexus
+            of robust backend architectures, sleek user interfaces, and algorithmic problem-solving.
           </p>
         </div>
 
-        <div className="education-grid">
-          <div className="edu-card edu-card-institution">
-            <div className="edu-icon-wrap">
-              <FaGraduationCap className="edu-icon" />
+        {/* Main Two-Column Bento Cards */}
+        <div className="about-bento-grid">
+          {/* Card 1: Academic Background */}
+          <div className="about-card edu-bento-card">
+            <div className="card-header-row">
+              <div className="card-icon-box edu-icon-gradient">
+                <FaGraduationCap />
+              </div>
+              <div className="card-meta">
+                <span className="card-tag">ACADEMIC FOUNDATION</span>
+                <h3 className="card-title">Galgotias College of Eng. & Tech.</h3>
+              </div>
             </div>
-            <div className="edu-content">
-              <span className="edu-label">Institution</span>
-              <h5 className="edu-value">Galgotias College of Engineering and Technology</h5>
-              <span className="edu-subtext">Greater Noida, UP</span>
+
+            <div className="card-body">
+              <div className="edu-highlight-box">
+                <div className="edu-degree-row">
+                  <span className="degree-name">B.Tech — Computer Science & Eng. (AI)</span>
+                  <span className="degree-specialization">AI Specialization</span>
+                </div>
+
+                <div className="edu-timeline-row">
+                  <span className="edu-years">
+                    <FaCalendarDays className="inline-icon" /> 2023 — 2027
+                  </span>
+                  <span className="edu-status-pill">
+                    <span className="status-live-dot"></span> Current Student
+                  </span>
+                </div>
+              </div>
+
+              <div className="card-chips-group">
+                <span className="bento-chip">Artificial Intelligence</span>
+                <span className="bento-chip">Data Structures & Algorithms</span>
+                <span className="bento-chip">DBMS & SQL</span>
+                <span className="bento-chip">Computer Networks</span>
+              </div>
             </div>
           </div>
 
-          <div className="edu-card edu-card-degree">
-            <div className="edu-card-top">
-              <div className="edu-icon-wrap">
-                <FaBookBookmark className="edu-icon" />
+          {/* Card 2: Professional Experience */}
+          <div className="about-card exp-bento-card">
+            <div className="card-header-row">
+              <div className="card-icon-box exp-icon-gradient">
+                <FiBriefcase />
               </div>
-              <span className="edu-label">Degree</span>
+              <div className="card-meta">
+                <span className="card-tag">WORK EXPERIENCE</span>
+                <h3 className="card-title">Full Stack Development Intern</h3>
+              </div>
             </div>
-            <div className="edu-content">
-              <h5 className="edu-value">B.Tech - CSE (AI)</h5>
-              <span className="edu-tag">AI Specialization</span>
-            </div>
-          </div>
 
-          <div className="edu-card edu-card-timeline">
-            <div className="edu-card-top">
-              <div className="edu-icon-wrap">
-                <FaCalendarDays className="edu-icon" />
+            <div className="card-body">
+              <div className="exp-company-box">
+                <div className="exp-company-header">
+                  <h4 className="company-name">Kinetrexa Software Private Limited</h4>
+                  <span className="exp-type-tag">Internship</span>
+                </div>
+
+                <div className="exp-meta-row">
+                  <span className="exp-location">
+                    <FiGlobe className="inline-icon" /> Remote
+                  </span>
+                  <span className="exp-duration">
+                    <FiCalendar className="inline-icon" /> 1 Month Term
+                  </span>
+                </div>
               </div>
-              <span className="edu-label">Timeline</span>
-            </div>
-            <div className="edu-content">
-              <h5 className="edu-value">2023 - 2027</h5>
-              <span className="edu-status">
-                <span className="edu-dot"></span> In Progress
-              </span>
+
+              <p className="exp-description">
+                Engineered modular full-stack web components, integrated asynchronous REST APIs, and
+                collaborated on clean, responsive frontend architecture with performance and scalability in mind.
+              </p>
+
+              <div className="card-chips-group">
+                <span className="bento-chip">React.js</span>
+                <span className="bento-chip">Node.js</span>
+                <span className="bento-chip">REST APIs</span>
+                <span className="bento-chip">UI Architecture</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="experience-section">
-          <div className="experience-header">
-            <h3>Experience</h3>
+        {/* Running Skills Ribbon (Marquee with Two Boundary Lines) */}
+        <div className="skills-marquee-section">
+          <div className="skills-marquee-header">
+            <div className="skills-header-left">
+              <span className="skills-dot-matrix"></span>
+              <span className="skills-label-gradient">CORE TECHNOLOGIES & TOOLS</span>
+            </div>
+            <span className="skills-count-badge">16+ Skills</span>
           </div>
 
-          <div className="experience-card">
-            <div className="exp-left">
-              <div className="exp-icon-wrap">
-                <FiBriefcase className="exp-icon" />
-              </div>
-              <div className="exp-details">
-                <div className="exp-role-row">
-                  <h4 className="exp-role">Full Stack Development Intern</h4>
-                  <span className="exp-tag">Internship</span>
+          {/* Top Boundary Line */}
+          <div className="skills-marquee-line skills-marquee-line-top"></div>
+
+          {/* Running Marquee Ribbon */}
+          <div className="skills-marquee-container">
+            <div className="skills-marquee-track">
+              {/* Set 1 */}
+              {skillsList.map((skill, index) => (
+                <div key={`skill-1-${index}`} className="skill-pill">
+                  <span className="skill-pill-icon" style={{ color: skill.color }}>
+                    <skill.icon />
+                  </span>
+                  <span className="skill-pill-name">{skill.name}</span>
                 </div>
-                <h5 className="exp-company">Kinetrexa Software Private Limited</h5>
-              </div>
-            </div>
+              ))}
 
-            <div className="exp-meta">
-              <span className="exp-meta-badge">
-                <FiGlobe className="exp-meta-icon" /> Remote
-              </span>
-              <span className="exp-meta-badge">
-                <FiCalendar className="exp-meta-icon" /> 1 Month
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <div className="expertise-section">
-          <div className="expertise-header">
-            <h3>My Expertise</h3>
-          </div>
-
-          <div className="expertise-lanes">
-            <div className="expertise-lane">
-              <span className="lane-icon-dot">
-                <FiCode className="lane-icon" />
-              </span>
-              <div className="lane-details">
-                <h4>Full Stack Development</h4>
-                <div className="lane-symbols">
-                  <SiReact
-                    className="tech-symbol"
-                    title="React"
-                    aria-label="React"
-                    style={{ color: '#61dafb' }}
-                  />
-                  <SiNodedotjs
-                    className="tech-symbol"
-                    title="Node.js"
-                    aria-label="Node.js"
-                    style={{ color: '#68a063' }}
-                  />
-                  <SiJavascript
-                    className="tech-symbol"
-                    title="JavaScript"
-                    aria-label="JavaScript"
-                    style={{ color: '#f7df1e' }}
-                  />
-                  <SiMongodb
-                    className="tech-symbol"
-                    title="MongoDB"
-                    aria-label="MongoDB"
-                    style={{ color: '#47a248' }}
-                  />
+              {/* Set 2 (Duplicate for infinite seamless loop) */}
+              {skillsList.map((skill, index) => (
+                <div key={`skill-2-${index}`} className="skill-pill" aria-hidden="true">
+                  <span className="skill-pill-icon" style={{ color: skill.color }}>
+                    <skill.icon />
+                  </span>
+                  <span className="skill-pill-name">{skill.name}</span>
                 </div>
-              </div>
-            </div>
-
-            <div className="expertise-lane">
-              <span className="lane-icon-dot">
-                <FiCpu className="lane-icon" />
-              </span>
-              <div className="lane-details">
-                <h4>Problem Solving & DSA</h4>
-                <div className="lane-symbols">
-                  <FaJava
-                    className="tech-symbol"
-                    title="Java"
-                    aria-label="Java"
-                    style={{ color: '#f89820' }}
-                  />
-                  <SiPython
-                    className="tech-symbol"
-                    title="Python"
-                    aria-label="Python"
-                    style={{ color: '#4584b6' }}
-                  />
-                  <SiLeetcode
-                    className="tech-symbol"
-                    title="LeetCode"
-                    aria-label="LeetCode"
-                    style={{ color: '#ffa116' }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="expertise-lane">
-              <span className="lane-icon-dot">
-                <FiLayout className="lane-icon" />
-              </span>
-              <div className="lane-details">
-                <h4>UI/UX & Design</h4>
-                <div className="lane-symbols">
-                  <SiFigma
-                    className="tech-symbol"
-                    title="Figma"
-                    aria-label="Figma"
-                    style={{ color: '#a259ff' }}
-                  />
-                  <SiTailwindcss
-                    className="tech-symbol"
-                    title="Tailwind CSS"
-                    aria-label="Tailwind CSS"
-                    style={{ color: '#38bdf8' }}
-                  />
-                  <FaHtml5
-                    className="tech-symbol"
-                    title="HTML5"
-                    aria-label="HTML5"
-                    style={{ color: '#e34f26' }}
-                  />
-                </div>
-              </div>
+              ))}
             </div>
           </div>
-        </div>
-      </div>
 
-      <div className="rightabout" aria-label="Technical skills">
-        <div className="skills-stage">
-          <div className="orbit orbit-one"></div>
-          <div className="orbit orbit-two"></div>
-          <div className="skills-core">
-            <span>MY</span>
-            <strong>SKILLS</strong>
-          </div>
-
-          <div className="skill-tile skill-react"><SiReact /><span>React</span></div>
-          <div className="skill-tile skill-js"><SiJavascript /><span>JavaScript</span></div>
-          <div className="skill-tile skill-tailwind"><SiTailwindcss /><span>Tailwind</span></div>
-          <div className="skill-tile skill-figma"><SiFigma /><span>Figma</span></div>
-          <div className="skill-tile skill-node"><SiNodedotjs /><span>Node.js</span></div>
-          <div className="skill-tile skill-mysql"><SiMysql /><span>MySQL</span></div>
-          <div className="skill-tile skill-python"><SiPython /><span>Python</span></div>
-          <div className="skill-tile skill-java"><FaJava /><span>Java</span></div>
-          <div className="skill-tile skill-vscode"><VscVscode /><span>VS Code</span></div>
-          <div className="skill-tile skill-github"><SiGithub /><span>GitHub</span></div>
+          {/* Bottom Boundary Line */}
+          <div className="skills-marquee-line skills-marquee-line-bottom"></div>
         </div>
       </div>
     </div>
