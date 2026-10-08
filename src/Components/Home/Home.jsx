@@ -66,7 +66,8 @@ function Home() {
               to="projects"
               spy={true}
               smooth={true}
-              duration={600}
+              duration={450}
+              offset={-75}
               className="hero-projects-btn"
             >
               View Projects <FiArrowRight className="btn-icon-right" />

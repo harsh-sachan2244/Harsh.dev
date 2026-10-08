@@ -19,7 +19,7 @@ function Nav() {
       <Link
         to="home"
         smooth={true}
-        duration={600}
+        duration={450}
         className="nav-logo-link"
         aria-label="Harsh Sachan - Home"
         title="Harsh Sachan"
@@ -34,19 +34,19 @@ function Nav() {
 
       {/* Nav Menu Items on the right */}
       <ul className="desktopmenu">
-        <Link to="home" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+        <Link to="home" activeClass="active" spy={true} smooth={true} duration={450} offset={-75}>
           <li>Home</li>
         </Link>
-        <Link to="about" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+        <Link to="about" activeClass="active" spy={true} smooth={true} duration={450} offset={-75}>
           <li>About</li>
         </Link>
-        <Link to="achievements" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+        <Link to="achievements" activeClass="active" spy={true} smooth={true} duration={450} offset={-75}>
           <li>Achievements</li>
         </Link>
-        <Link to="projects" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+        <Link to="projects" activeClass="active" spy={true} smooth={true} duration={450} offset={-75}>
           <li>Projects</li>
         </Link>
-        <Link to="contact" activeClass="active" spy={true} smooth={true} duration={600} offset={-75}>
+        <Link to="contact" activeClass="active" spy={true} smooth={true} duration={450} offset={-75}>
           <li>Contact</li>
         </Link>
       </ul>
@@ -64,19 +64,19 @@ function Nav() {
 
       {/* Mobile Dropdown Menu */}
       <ul className={`mobilemenu ${isOpen ? 'activemobile' : ''}`}>
-        <Link to="home" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+        <Link to="home" activeClass="active" spy={true} smooth={true} duration={450} offset={-75} onClick={closeMenu}>
           <li>Home</li>
         </Link>
-        <Link to="about" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+        <Link to="about" activeClass="active" spy={true} smooth={true} duration={450} offset={-75} onClick={closeMenu}>
           <li>About</li>
         </Link>
-        <Link to="achievements" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+        <Link to="achievements" activeClass="active" spy={true} smooth={true} duration={450} offset={-75} onClick={closeMenu}>
           <li>Achievements</li>
         </Link>
-        <Link to="projects" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+        <Link to="projects" activeClass="active" spy={true} smooth={true} duration={450} offset={-75} onClick={closeMenu}>
           <li>Projects</li>
         </Link>
-        <Link to="contact" activeClass="active" spy={true} smooth={true} duration={600} offset={-75} onClick={closeMenu}>
+        <Link to="contact" activeClass="active" spy={true} smooth={true} duration={450} offset={-75} onClick={closeMenu}>
           <li>Contact</li>
         </Link>
       </ul>
