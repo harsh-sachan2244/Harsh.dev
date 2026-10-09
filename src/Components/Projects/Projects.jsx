@@ -77,7 +77,7 @@ function Projects() {
             <span className="project-badge">{featuredProject.badge}</span>
             <div className="project-image-container">
               {featuredProject.image ? (
-                <img src={featuredProject.image} alt={featuredProject.title} />
+                <img src={featuredProject.image} alt={featuredProject.title} loading="lazy" decoding="async" />
               ) : (
                 <div className="project-placeholder">
                   <FiLayers className="placeholder-icon" />
@@ -137,7 +137,7 @@ function Projects() {
 
               <div className="project-image-container secondary-img">
                 {project.image ? (
-                  <img src={project.image} alt={project.title} />
+                  <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
                 ) : (
                   <div className="project-placeholder">
                     <FiLayers className="placeholder-icon" />

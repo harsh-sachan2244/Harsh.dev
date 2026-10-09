@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import './Home.css'
-import man from "../../assets/Image Background Removed.png"
+import profileAvif from '../../assets/harsh-profile.avif'
+import profilePng from '../../assets/harsh-profile.png'
 import { TypeAnimation } from 'react-type-animation'
 import { Link } from 'react-scroll'
 import Particles from '../Particles/Particles'
@@ -25,7 +26,7 @@ function Home() {
           </div>
 
           <div className="hero-heading-group">
-            <span className="hero-subgreeting">Hello, I'm</span>
+            <span className="hero-subgreeting">Hi, I'm</span>
             <h1 className="hero-name">HARSH SACHAN</h1>
           </div>
 
@@ -80,7 +81,19 @@ function Home() {
         <div className="hero-visual-wrapper">
           <div className="hero-img-box">
             <div className="hero-img-inner">
-              <img src={man} alt="Harsh Sachan" className="man" />
+              <picture className="hero-picture">
+                <source srcSet={profileAvif} type="image/avif" />
+                <img
+                  src={profilePng}
+                  alt="Harsh Sachan"
+                  className="man"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  width="448"
+                  height="750"
+                />
+              </picture>
             </div>
           </div>
         </div>

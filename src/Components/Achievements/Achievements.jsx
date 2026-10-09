@@ -207,7 +207,7 @@ function Achievements() {
             </div>
 
             <div className="cert-modal-img-wrap">
-              <img src={activeCert.img} alt={activeCert.title} />
+              <img src={activeCert.img} alt={activeCert.title} loading="lazy" decoding="async" />
             </div>
           </div>
         </div>
