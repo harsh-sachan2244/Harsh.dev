@@ -25,10 +25,7 @@ function Nav() {
         title="Harsh Sachan"
       >
         <div className="nav-custom-logo">
-          <span className="logo-bracket logo-bracket-left">&lt;</span>
           <span className="logo-text">HS</span>
-          <span className="logo-slash">/</span>
-          <span className="logo-bracket logo-bracket-right">&gt;</span>
         </div>
       </Link>
 

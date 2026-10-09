@@ -36,7 +36,7 @@ const featuredProject = {
 
 const secondaryProjects = [
   {
-  id: '03',
+  id: '02',
   badge: 'PROJECT 02',
   title: 'WalletWave',
   subtitle: 'Personal Finance & Expense Tracker',
