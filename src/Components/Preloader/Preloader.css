@@ -1,0 +1,543 @@
+/* ==========================================================================
+   Preloader 4-Act Cinematic Split-Curtain Intro (~7.2s)
+   ========================================================================== */
+
+.preloader-root {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: all;
+    overflow: hidden;
+}
+
+.preloader-root.is-splitting {
+    pointer-events: none;
+}
+
+/* Architectural Top & Bottom Shutters */
+.curtain {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: #09090b;
+    background-image: radial-gradient(circle at 1px 1px, rgba(254, 243, 199, 0.055) 1px, transparent 0);
+    background-size: 40px 40px;
+    transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+}
+
+.curtain-top {
+    top: 0;
+    background-image:
+        radial-gradient(ellipse 75% 90% at 50% 100%, rgba(251, 146, 60, 0.07), transparent 70%),
+        radial-gradient(circle at 1px 1px, rgba(254, 243, 199, 0.055) 1px, transparent 0);
+    background-size: 100% 100%, 40px 40px;
+}
+
+.curtain-bottom {
+    bottom: 0;
+    background-image:
+        radial-gradient(ellipse 75% 90% at 50% 0%, rgba(225, 29, 72, 0.06), transparent 70%),
+        radial-gradient(circle at 1px 1px, rgba(254, 243, 199, 0.055) 1px, transparent 0);
+    background-size: 100% 100%, 40px 40px;
+}
+
+.preloader-root.is-splitting .curtain-top {
+    transform: translateY(-104%);
+}
+
+.preloader-root.is-splitting .curtain-bottom {
+    transform: translateY(104%);
+}
+
+/* Faint Center Horizon Crosshair Line */
+.horizon-guide {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(251, 146, 60, 0.12) 50%, transparent 100%);
+    pointer-events: none;
+    z-index: 2;
+    transition: opacity 0.3s ease;
+}
+
+.preloader-root.is-splitting .horizon-guide {
+    opacity: 0;
+}
+
+/* Expanding Laser Seam Flash */
+.split-seam {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(90deg, transparent 0%, #fde68a 20%, #fb923c 50%, #fb7185 80%, transparent 100%);
+    box-shadow: 0 0 22px rgba(251, 146, 60, 0.85);
+    opacity: 0;
+    z-index: 5;
+}
+
+.preloader-root.is-splitting .split-seam {
+    animation: seamFlash 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes seamFlash {
+    0% {
+        width: 12%;
+        opacity: 1;
+    }
+    45% {
+        width: 100%;
+        opacity: 1;
+    }
+    100% {
+        width: 100%;
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   Top & Bottom HUD Telemetry Bars
+   ========================================================================== */
+
+.preloader-hud {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #78716c;
+    z-index: 6;
+    transition: opacity 0.35s ease, transform 0.4s ease;
+}
+
+.preloader-hud-top {
+    top: 28px;
+}
+
+.preloader-hud-bottom {
+    bottom: 28px;
+}
+
+.preloader-root.is-splitting .preloader-hud-top {
+    opacity: 0;
+    transform: translateY(-16px);
+}
+
+.preloader-root.is-splitting .preloader-hud-bottom {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+.hud-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #d6d3d1;
+}
+
+.hud-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px #10b981;
+    animation: hudPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes hudPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.25); }
+}
+
+.preloader-skip-btn {
+    background: rgba(255, 245, 235, 0.04);
+    border: 1px solid rgba(255, 245, 235, 0.12);
+    border-radius: 9999px;
+    padding: 5px 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #a8a29e;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+
+.preloader-skip-btn:hover {
+    color: #fde68a;
+    border-color: rgba(251, 146, 60, 0.5);
+    background: rgba(251, 146, 60, 0.1);
+}
+
+/* ==========================================================================
+   Center Orbital Core + Tech Constellation
+   ========================================================================== */
+
+.preloader-center {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    width: 100%;
+    max-width: 520px;
+    padding: 0 20px;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.preloader-root.is-splitting .preloader-center {
+    opacity: 0;
+    transform: scale(1.06);
+}
+
+.orbital-stage {
+    position: relative;
+    width: 224px;
+    height: 224px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.orbital-outer-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px dashed rgba(251, 146, 60, 0.22);
+    animation: spinSlowClockwise 18s linear infinite;
+}
+
+@keyframes spinSlowClockwise {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 8 Tech Icons Positioned Around the Outer Orbit */
+.orbit-tech-node {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: rgba(168, 162, 158, 0.24);
+    background: #09090b;
+    border: 1px solid rgba(255, 245, 235, 0.08);
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orbit-tech-node.is-charged {
+    color: #fde68a;
+    border-color: rgba(251, 146, 60, 0.6);
+    box-shadow: 0 0 14px rgba(251, 146, 60, 0.4);
+    transform: scale(1.1);
+}
+
+/* Octagonal Radial Node Placements */
+.node-1 { top: -14px; left: 50%; margin-left: -14px; }
+.node-2 { top: 18px; right: 18px; }
+.node-3 { top: 50%; right: -14px; margin-top: -14px; }
+.node-4 { bottom: 18px; right: 18px; }
+.node-5 { bottom: -14px; left: 50%; margin-left: -14px; }
+.node-6 { bottom: 18px; left: 18px; }
+.node-7 { top: 50%; left: -14px; margin-top: -14px; }
+.node-8 { top: 18px; left: 18px; }
+
+.preloader-ring-wrap {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preloader-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 0 14px rgba(251, 146, 60, 0.4));
+}
+
+.preloader-track {
+    fill: none;
+    stroke: rgba(255, 245, 235, 0.08);
+    stroke-width: 2;
+}
+
+.preloader-arc {
+    fill: none;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+}
+
+.preloader-monogram {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(34, 22, 24, 0.96) 0%, rgba(9, 9, 11, 0.99) 100%);
+    border: 1px solid rgba(251, 146, 60, 0.28);
+    box-shadow: inset 0 0 22px rgba(251, 146, 60, 0.14);
+}
+
+.preloader-monogram span {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    background: linear-gradient(135deg, #fafaf9 15%, #fde68a 60%, #fb923c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* ==========================================================================
+   Stage Text Area: Boot Logs -> Identity Reveal
+   ========================================================================== */
+
+.preloader-stage-text {
+    min-height: 92px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boot-terminal {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    max-width: 390px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+}
+
+.boot-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.boot-line.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.boot-prompt {
+    color: #fb923c;
+    font-weight: 700;
+}
+
+.boot-cmd {
+    color: #a8a29e;
+    flex: 1;
+}
+
+.boot-ok {
+    color: #10b981;
+    font-weight: 600;
+}
+
+/* Act III Hero Name Reveal */
+.identity-reveal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    animation: identityIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes identityIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+        letter-spacing: 0.42em;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal-title {
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    padding-left: 0.22em;
+    background: linear-gradient(120deg, #fafaf9 0%, #fde68a 45%, #fb923c 80%, #fb7185 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 0;
+}
+
+.reveal-roles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #57534e;
+}
+
+.reveal-roles span {
+    transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+
+.reveal-roles .role-lit {
+    color: #fde68a;
+    text-shadow: 0 0 10px rgba(251, 146, 60, 0.35);
+}
+
+.role-sep {
+    color: #fb923c;
+}
+
+/* ==========================================================================
+   Bottom Laser Progress Meter
+   ========================================================================== */
+
+.preloader-meter-wrap {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.preloader-meter-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 245, 235, 0.08);
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.preloader-meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #fde68a 0%, #fb923c 55%, #fb7185 100%);
+    box-shadow: 0 0 12px rgba(251, 146, 60, 0.65);
+    transition: width 0.06s linear;
+}
+
+.preloader-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+.meter-time {
+    color: #78716c;
+}
+
+.meter-pct {
+    color: #fb923c;
+    font-weight: 600;
+}
+
+/* Main Content Entrance Transition (opacity-only so position:fixed children stay viewport-pinned) */
+.app-content-shell {
+    opacity: 1;
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.app-content-shell.is-waiting {
+    opacity: 0;
+}
+
+.app-content-shell.is-revealed {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Mobile Breakpoints
+   ========================================================================== */
+
+@media (max-width: 600px) {
+    .preloader-hud {
+        font-size: 9.5px;
+    }
+
+    .hud-coords,
+    .hud-sub {
+        display: none;
+    }
+
+    .preloader-hud-bottom {
+        justify-content: center;
+    }
+
+    .orbital-stage {
+        width: 184px;
+        height: 184px;
+    }
+
+    .preloader-ring-wrap {
+        width: 110px;
+        height: 110px;
+    }
+
+    .preloader-monogram {
+        width: 74px;
+        height: 74px;
+    }
+
+    .preloader-monogram span {
+        font-size: 24px;
+    }
+
+    .orbit-tech-node {
+        width: 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+
+    .node-1 { top: -12px; margin-left: -12px; }
+    .node-3 { right: -12px; margin-top: -12px; }
+    .node-5 { bottom: -12px; margin-left: -12px; }
+    .node-7 { left: -12px; margin-top: -12px; }
+
+    .boot-terminal {
+        font-size: 10px;
+    }
+
+    .reveal-title {
+        font-size: 1.3rem;
+        letter-spacing: 0.16em;
+    }
+
+    .reveal-roles {
+        font-size: 9.5px;
+        gap: 6px;
+    }
+}
