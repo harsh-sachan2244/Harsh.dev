@@ -4,33 +4,40 @@ import profileAvif from '../../assets/harsh-profile.avif'
 import profilePng from '../../assets/harsh-profile.png'
 import { TypeAnimation } from 'react-type-animation'
 import { Link } from 'react-scroll'
-import Particles from '../Particles/Particles'
 import ConnectModal from '../ConnectModal/ConnectModal'
 import {
   FiSend,
-  FiArrowRight,
+  FiArrowUpRight,
 } from 'react-icons/fi'
 
 function Home() {
   const [isConnectOpen, setIsConnectOpen] = useState(false)
+  const [spinTick, setSpinTick] = useState(0)
+  const [isSpinning, setIsSpinning] = useState(false)
+
+  const triggerRevolveOnce = () => {
+    if (isSpinning) return
+    setIsSpinning(true)
+    setSpinTick((prev) => prev + 1)
+  }
 
   return (
     <div id="home">
-      <Particles />
-
       <div className="lefthome">
         <div className="homedetails">
-          <div className="hero-status-pill">
+          {/* Open Live Status Indicator */}
+          <div className="hero-status-line">
             <span className="live-status-dot"></span>
             <span>Available for Opportunities</span>
           </div>
 
           <div className="hero-heading-group">
-            <span className="hero-subgreeting">Hi, I'm</span>
+            <span className="hero-subgreeting">Hello, I&apos;m</span>
             <h1 className="hero-name">HARSH SACHAN</h1>
           </div>
 
           <div className="hero-role-line">
+            <span className="hero-role-prefix">//</span>
             <span className="hero-role-text">
               <TypeAnimation
                 sequence={[
@@ -51,7 +58,7 @@ function Home() {
           </div>
 
           <p className="hero-description">
-            Passionate about building intelligent, scalable systems and modern web applications with clean, responsive user experiences.
+            Building intelligent software systems and modern full-stack web applications.
           </p>
 
           <div className="hero-cta-group">
@@ -60,7 +67,8 @@ function Home() {
               className="hero-connect-btn"
               onClick={() => setIsConnectOpen(true)}
             >
-              <FiSend className="btn-icon" /> Let's Connect
+              <FiSend className="btn-icon" />
+              <span>Let&apos;s Connect</span>
             </button>
 
             <Link
@@ -69,9 +77,10 @@ function Home() {
               smooth={true}
               duration={450}
               offset={-75}
-              className="hero-projects-btn"
+              className="hero-projects-link"
             >
-              View Projects <FiArrowRight className="btn-icon-right" />
+              <span>Explore Projects</span>
+              <FiArrowUpRight className="btn-icon-right" />
             </Link>
           </div>
         </div>
@@ -79,7 +88,27 @@ function Home() {
 
       <div className="righthome">
         <div className="hero-visual-wrapper">
-          <div className="hero-img-box">
+          <div
+            className="hero-img-box"
+            onMouseEnter={triggerRevolveOnce}
+            onClick={triggerRevolveOnce}
+          >
+            {spinTick > 0 && (
+              <>
+                <span
+                  key={`beam-${spinTick}`}
+                  className="hero-revolve-beam"
+                  onAnimationEnd={() => setIsSpinning(false)}
+                  aria-hidden="true"
+                />
+                <span
+                  key={`glow-${spinTick}`}
+                  className="hero-revolve-glow"
+                  aria-hidden="true"
+                />
+              </>
+            )}
+
             <div className="hero-img-inner">
               <picture className="hero-picture">
                 <source srcSet={profileAvif} type="image/avif" />

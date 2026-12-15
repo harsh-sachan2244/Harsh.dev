@@ -1,8 +1,8 @@
 .connect-modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(2, 6, 23, 0.85);
-    backdrop-filter: blur(8px);
+    background: rgba(6, 5, 8, 0.9);
+    backdrop-filter: blur(12px);
     z-index: 10000;
     display: flex;
     align-items: center;
@@ -20,11 +20,14 @@
     position: relative;
     width: 100%;
     max-width: 520px;
-    background: linear-gradient(145deg, #0b1b38, #071329);
-    border: 1px solid rgba(101, 199, 247, 0.4);
+    background: linear-gradient(155deg, rgba(20, 17, 23, 0.98), rgba(10, 9, 13, 0.99));
+    border: 1px solid rgba(251, 146, 60, 0.35);
     border-radius: 22px;
     padding: 34px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 35px rgba(101, 199, 247, 0.2);
+    box-shadow: 
+        0 26px 58px rgba(0, 0, 0, 0.88),
+        0 0 36px rgba(251, 146, 60, 0.14),
+        inset 0 1px 0 rgba(255, 245, 235, 0.08);
     overflow: hidden;
     animation: popInModal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -44,9 +47,9 @@
     position: absolute;
     top: 20px;
     right: 20px;
-    background: rgba(14, 39, 78, 0.8);
-    border: 1px solid rgba(101, 199, 247, 0.35);
-    color: #cbd5e1;
+    background: rgba(26, 22, 28, 0.88);
+    border: 1px solid rgba(255, 245, 235, 0.14);
+    color: #d6d3d1;
     width: 36px;
     height: 36px;
     border-radius: 50%;
@@ -60,9 +63,9 @@
 }
 
 .connect-modal-close:hover {
-    background: rgba(239, 68, 68, 0.2);
-    border-color: #ef4444;
-    color: #f87171;
+    background: rgba(225, 29, 72, 0.22);
+    border-color: #fb7185;
+    color: #fda4af;
     transform: rotate(90deg);
 }
 
@@ -86,11 +89,11 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #c084fc;
-    background: rgba(168, 85, 247, 0.12);
-    border: 1px solid rgba(168, 85, 247, 0.35);
+    color: #fde68a;
+    background: rgba(251, 146, 60, 0.12);
+    border: 1px solid rgba(251, 146, 60, 0.35);
     border-radius: 20px;
-    font-family: 'Space Grotesk', monospace, sans-serif;
+    font-family: 'JetBrains Mono', monospace;
 }
 
 .connect-ist-badge {
@@ -131,7 +134,8 @@
 .connect-modal-header h2 {
     font-size: 26px;
     font-weight: 700;
-    background: linear-gradient(120deg, #f8fafc 0%, #c084fc 35%, #818cf8 68%, #38bdf8 100%);
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(120deg, #fafaf9 0%, #fde68a 40%, #fb923c 72%, #fb7185 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -142,7 +146,7 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13.5px;
     line-height: 1.55;
-    color: #94a3b8;
+    color: #a8a29e;
     margin: 0;
 }
 
@@ -168,7 +172,7 @@
 }
 
 .error-mail-link {
-    color: #65c7f7;
+    color: #fde68a;
     text-decoration: underline;
     font-weight: 600;
     margin-left: 4px;
@@ -193,13 +197,13 @@
     gap: 6px;
     font-size: 12.5px;
     font-weight: 600;
-    color: #cbd5e1;
+    color: #d6d3d1;
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 .input-icon {
     font-size: 14px;
-    color: #65c7f7;
+    color: #fb923c;
 }
 
 .required-star {
@@ -210,10 +214,10 @@
 .form-group textarea {
     width: 100%;
     padding: 11px 14px;
-    background: #030816;
-    border: 1px solid rgba(101, 199, 247, 0.28);
+    background: #070609;
+    border: 1px solid rgba(255, 245, 235, 0.12);
     border-radius: 10px;
-    color: #f8fafc;
+    color: #fafaf9;
     font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 13.5px;
     outline: none;
@@ -222,14 +226,14 @@
 
 .form-group input:focus,
 .form-group textarea:focus {
-    border-color: #c084fc;
-    box-shadow: 0 0 14px rgba(168, 85, 247, 0.35);
-    background: #090c20;
+    border-color: #fb923c;
+    box-shadow: 0 0 14px rgba(251, 146, 60, 0.28);
+    background: #0d0b10;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #64748b;
+    color: #78716c;
     font-size: 13px;
 }
 
@@ -245,23 +249,21 @@
     gap: 8px;
     padding: 13px 24px;
     margin-top: 6px;
-    background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #38bdf8 100%);
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 48%, #e11d48 100%);
     color: #ffffff;
-    border: 1px solid rgba(168, 85, 247, 0.5);
-    border-radius: 10px;
+    border: none;
+    border-radius: 12px;
     font-size: 14.5px;
-    font-weight: 700;
+    font-weight: 600;
     font-family: 'Plus Jakarta Sans', sans-serif;
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+    box-shadow: 0 8px 24px rgba(249, 115, 22, 0.28);
 }
 
 .connect-submit-btn:hover:not(:disabled) {
-    background: transparent;
-    color: #c084fc;
-    border-color: #c084fc;
-    box-shadow: 0 0 24px rgba(168, 85, 247, 0.65);
+    box-shadow: 0 10px 28px rgba(251, 146, 60, 0.45);
+    transform: translateY(-1px);
 }
 
 .connect-submit-btn:disabled {
@@ -300,22 +302,22 @@
 .connect-success-view h3 {
     font-size: 22px;
     font-weight: 700;
-    color: #f8fafc;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #fafaf9;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
     margin: 0;
 }
 
 .connect-success-view p {
     font-size: 13.5px;
     line-height: 1.6;
-    color: #cbd5e1;
+    color: #d6d3d1;
     font-family: 'Plus Jakarta Sans', sans-serif;
     max-width: 400px;
     margin: 0 0 10px;
 }
 
 .connect-success-view strong {
-    color: #65c7f7;
+    color: #fde68a;
 }
 
 .success-actions {
@@ -326,10 +328,10 @@
 
 .btn-send-another {
     padding: 10px 18px;
-    background: rgba(11, 27, 56, 0.8);
-    border: 1px solid rgba(101, 199, 247, 0.35);
-    border-radius: 8px;
-    color: #e2e8f0;
+    background: rgba(20, 17, 23, 0.85);
+    border: 1px solid rgba(251, 146, 60, 0.35);
+    border-radius: 10px;
+    color: #f5f5f4;
     font-size: 13px;
     font-weight: 600;
     font-family: 'Plus Jakarta Sans', sans-serif;
@@ -338,26 +340,26 @@
 }
 
 .btn-send-another:hover {
-    border-color: #65c7f7;
-    color: #65c7f7;
+    border-color: #fde68a;
+    color: #fde68a;
 }
 
 .btn-close-modal {
     padding: 10px 22px;
-    background: #65c7f7;
-    border: 1px solid #65c7f7;
-    border-radius: 8px;
-    color: #020617;
+    background: linear-gradient(135deg, #f97316, #e11d48);
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     font-family: 'Plus Jakarta Sans', sans-serif;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .btn-close-modal:hover {
-    background: transparent;
-    color: #65c7f7;
+    opacity: 0.92;
+    transform: translateY(-1px);
 }
 
 @media (max-width: 580px) {
@@ -370,4 +372,3 @@
         font-size: 22px;
     }
 }
-

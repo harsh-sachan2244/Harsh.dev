@@ -1,28 +1,27 @@
 /* ==========================================================================
-   Unified Top Navbar (Single Bar Container)
+   Unified Minimal Top Navbar (Warm Obsidian Noir)
    ========================================================================== */
 
 .nav-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 6%;
+    padding: 0 7%;
     width: 100%;
-    height: 72px;
+    height: 70px;
     position: fixed;
     top: 0;
     left: 0;
     z-index: 1000;
-    background: rgba(15, 23, 42, 0.88);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid rgba(168, 85, 247, 0.2);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    background: rgba(9, 9, 11, 0.78);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 245, 235, 0.07);
     transition: all 0.3s ease;
 }
 
 /* ==========================================================================
-   Left Brand Logo: <HS/> Badge
+   Left Brand Logo: Circular HS Badge
    ========================================================================== */
 
 .nav-logo-link {
@@ -36,56 +35,45 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
     border-radius: 50%;
     padding: 0;
-    background: radial-gradient(circle at center, rgba(30, 27, 75, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
-    border: 1.5px solid #a855f7;
-    font-family: 'Space Grotesk', 'Plus Jakarta Sans', monospace, sans-serif;
-    font-size: 13px;
-    font-weight: 800;
+    background: radial-gradient(circle at center, rgba(32, 22, 24, 0.96) 0%, rgba(9, 9, 11, 0.98) 100%);
+    border: 1.5px solid #fb923c;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
     line-height: 1;
     user-select: none;
     overflow: hidden;
-    animation: continuousLogoGlow 3.5s ease-in-out infinite;
+    animation: continuousLogoGlow 3.8s ease-in-out infinite;
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @keyframes continuousLogoGlow {
     0% {
-        border-color: #a855f7;
-        box-shadow: 
-            0 0 8px rgba(168, 85, 247, 0.6),
-            0 0 18px rgba(168, 85, 247, 0.25),
-            inset 0 0 8px rgba(168, 85, 247, 0.2);
+        border-color: #fb923c;
+        box-shadow: 0 0 10px rgba(251, 146, 60, 0.45), inset 0 0 8px rgba(251, 146, 60, 0.16);
     }
     50% {
-        border-color: #38bdf8;
-        box-shadow: 
-            0 0 12px rgba(56, 189, 248, 0.7),
-            0 0 22px rgba(56, 189, 248, 0.35),
-            inset 0 0 10px rgba(56, 189, 248, 0.25);
+        border-color: #fb7185;
+        box-shadow: 0 0 12px rgba(251, 113, 133, 0.55), inset 0 0 10px rgba(251, 113, 133, 0.2);
     }
     100% {
-        border-color: #a855f7;
-        box-shadow: 
-            0 0 8px rgba(168, 85, 247, 0.6),
-            0 0 18px rgba(168, 85, 247, 0.25),
-            inset 0 0 8px rgba(168, 85, 247, 0.2);
+        border-color: #fb923c;
+        box-shadow: 0 0 10px rgba(251, 146, 60, 0.45), inset 0 0 8px rgba(251, 146, 60, 0.16);
     }
 }
 
 .logo-text {
-    background: linear-gradient(135deg, #ffffff 20%, #c084fc 65%, #38bdf8 100%);
+    background: linear-gradient(135deg, #fafaf9 15%, #fde68a 60%, #fb923c 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    font-weight: 900;
-    font-size: 17px;
-    letter-spacing: 0.05em;
+    font-weight: 800;
+    font-size: 15.5px;
+    letter-spacing: 0.04em;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -94,55 +82,73 @@
 
 .nav-logo-link:hover .nav-custom-logo {
     transform: scale(1.08);
-    border-color: #38bdf8;
-    box-shadow: 
-        0 0 14px rgba(56, 189, 248, 0.7),
-        0 0 24px rgba(168, 85, 247, 0.4);
+    border-color: #fde68a;
 }
 
 /* ==========================================================================
-   Right Desktop Nav Menu (Refined, Sleeker Typography)
+   Right Desktop Nav Menu (Lightweight Links with Warm Dot + Underline)
    ========================================================================== */
 
 .desktopmenu {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 28px;
     list-style: none;
     margin: 0;
     padding: 0;
 }
 
 .desktopmenu a {
+    position: relative;
     cursor: pointer;
     text-decoration: none;
-    color: #94a3b8;
-    font-size: 14.5px;
-    font-weight: 400; /* Reduced font thickness as requested */
-    letter-spacing: 0.015em;
+    color: #a8a29e;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
     font-family: 'Plus Jakarta Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: all 0.25s ease;
-    padding: 7px 16px;
-    border-radius: 20px;
+    transition: color 0.25s ease;
+    padding: 6px 2px;
 }
 
 .desktopmenu a li {
     list-style: none;
 }
 
+.desktopmenu a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, #fbbf24, #fb923c, #fb7185);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 2px;
+}
+
 .desktopmenu a:hover {
-    color: #f8fafc;
-    background: rgba(168, 85, 247, 0.12);
+    color: #fafaf9;
+}
+
+.desktopmenu a:hover::after {
+    transform: scaleX(0.6);
+    transform-origin: left;
 }
 
 .desktopmenu a.active {
-    color: #ffffff !important;
-    font-weight: 500; /* Subtle weight for active indicator, not overly thick */
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(56, 189, 248, 0.28));
-    border: 1px solid rgba(168, 85, 247, 0.45);
-    box-shadow: 0 0 12px rgba(168, 85, 247, 0.3);
+    color: #fde68a !important;
+    font-weight: 500;
+}
+
+.desktopmenu a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+    box-shadow: 0 0 10px rgba(251, 146, 60, 0.55);
 }
 
 /* ==========================================================================
@@ -162,14 +168,14 @@
 .ham {
     width: 24px;
     height: 2px;
-    background-color: #cbd5e1;
+    background-color: #d6d3d1;
     border-radius: 2px;
     transition: all 0.35s ease;
 }
 
 .activeham .ham:nth-child(1) {
     transform: translateY(8px) rotate(45deg);
-    background-color: #c084fc;
+    background-color: #fb923c;
 }
 
 .activeham .ham:nth-child(2) {
@@ -178,35 +184,32 @@
 
 .activeham .ham:nth-child(3) {
     transform: translateY(-8px) rotate(-45deg);
-    background-color: #38bdf8;
+    background-color: #fb7185;
 }
 
 .mobilemenu {
     position: fixed;
-    top: 76px;
+    top: 72px;
     right: 5%;
-    width: 230px;
+    width: 220px;
     height: auto;
-    background: rgba(15, 23, 42, 0.96);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    border-radius: 20px;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 
-        0 16px 40px rgba(0, 0, 0, 0.7),
-        0 0 25px rgba(168, 85, 247, 0.25);
+    background: rgba(14, 12, 17, 0.97);
+    border: 1px solid rgba(255, 245, 235, 0.1);
+    border-radius: 14px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.8);
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    padding: 16px;
-    gap: 10px;
+    padding: 12px;
+    gap: 6px;
     list-style: none;
     margin: 0;
-    pointer-events: auto;
     opacity: 0;
-    transform: translateY(-12px) scale(0.96);
+    transform: translateY(-10px) scale(0.97);
     pointer-events: none;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .activemobile {
@@ -216,15 +219,15 @@
 }
 
 .mobilemenu a {
-    color: #cbd5e1;
-    font-size: 15px;
-    font-weight: 400; /* Reduced font thickness for mobile menu as well */
+    color: #a8a29e;
+    font-size: 14.5px;
+    font-weight: 400;
     font-family: 'Plus Jakarta Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
     text-decoration: none;
     cursor: pointer;
-    padding: 10px 16px;
-    border-radius: 12px;
+    padding: 10px 14px;
+    border-left: 2px solid transparent;
     transition: all 0.2s ease;
 }
 
@@ -234,15 +237,16 @@
 
 .mobilemenu a:hover,
 .mobilemenu a.active {
-    color: #ffffff;
+    color: #fde68a;
     font-weight: 500;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(56, 189, 248, 0.25));
+    border-left-color: #fb923c;
+    background: rgba(251, 146, 60, 0.08);
 }
 
 @media (max-width: 768px) {
     .nav-bar {
         padding: 0 5%;
-        height: 68px;
+        height: 66px;
     }
 
     .desktopmenu {

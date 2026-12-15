@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Home Hero Section Styling
+   Home Hero Section Styling (Warm Obsidian Noir + Editorial Copper UI)
    ========================================================================== */
 
 #home {
@@ -14,42 +14,38 @@
 
 /* Left Column: Hero Details */
 .lefthome {
-    width: 52%;
+    width: 54%;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     color: white;
-    padding: 100px 40px 60px 9%;
+    padding: 96px 40px 60px 9%;
     position: relative;
     z-index: 2;
 }
 
 .homedetails {
     width: 100%;
-    max-width: 580px;
+    max-width: 600px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* Status Pill */
-.hero-status-pill {
+/* Unboxed Live Status Line */
+.hero-status-line {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     width: fit-content;
-    padding: 6px 14px;
-    background: rgba(16, 185, 129, 0.08);
-    border: 1px solid rgba(16, 185, 129, 0.3);
-    border-radius: 30px;
-    color: #34d399;
+    color: #fde68a;
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    backdrop-filter: blur(8px);
-    box-shadow: 0 0 15px rgba(16, 185, 129, 0.12);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
 }
 
 .live-status-dot {
@@ -57,7 +53,7 @@
     height: 8px;
     border-radius: 50%;
     background: #10b981;
-    box-shadow: 0 0 8px #10b981;
+    box-shadow: 0 0 10px #10b981;
     animation: pulseStatusDot 2s ease-in-out infinite;
 }
 
@@ -68,7 +64,7 @@
     }
     50% {
         transform: scale(1.35);
-        opacity: 0.6;
+        opacity: 0.55;
     }
 }
 
@@ -76,28 +72,29 @@
 .hero-heading-group {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 2px;
 }
 
 .hero-subgreeting {
-    font-size: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
     font-weight: 500;
-    color: #94a3b8;
-    letter-spacing: 0.05em;
+    color: #a8a29e;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
 }
 
 .hero-name {
-    font-size: clamp(2.4rem, 4.2vw, 3.8rem);
-    font-weight: 800;
-    line-height: 1.08;
+    font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.06;
     margin: 0;
-    background: linear-gradient(120deg, #f8fafc 0%, #c084fc 35%, #818cf8 68%, #38bdf8 100%);
+    background: linear-gradient(120deg, #fafaf9 0%, #fde68a 42%, #fb923c 78%, #fb7185 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    letter-spacing: 0.02em;
-    filter: drop-shadow(0 4px 20px rgba(168, 85, 247, 0.35));
+    letter-spacing: -0.02em;
 }
 
 /* Dynamic Role Line */
@@ -105,111 +102,121 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    font-size: clamp(1.1rem, 1.8vw, 1.38rem);
     font-weight: 600;
     flex-wrap: wrap;
 }
 
 .hero-role-prefix {
-    color: #cbd5e1;
+    color: #fb923c;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 0.9em;
 }
 
 .hero-role-text {
-    background: linear-gradient(90deg, #c084fc 0%, #818cf8 50%, #38bdf8 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: #f5f5f4;
     font-family: 'Plus Jakarta Sans', sans-serif;
-    font-weight: 700;
+    font-weight: 600;
 }
 
-/* Description */
+/* Description with subtle editorial copper left rule */
 .hero-description {
     font-size: 15.5px;
-    line-height: 1.65;
-    color: #94a3b8;
-    margin: 4px 0 10px;
+    line-height: 1.78;
+    color: #a8a29e;
+    margin: 4px 0 8px;
     max-width: 520px;
+    padding-left: 16px;
+    border-left: 2px solid rgba(251, 146, 60, 0.45);
 }
 
 /* Call to Action Group */
 .hero-cta-group {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 28px;
     flex-wrap: wrap;
-    margin-top: 6px;
+    margin-top: 8px;
 }
 
 .hero-connect-btn {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 13px 26px;
-    background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #38bdf8 100%);
+    gap: 10px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 48%, #e11d48 100%);
     color: #ffffff;
-    border: 1px solid rgba(168, 85, 247, 0.5);
-    border-radius: 25px;
-    font-size: 15px;
-    font-weight: 700;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);
-}
-
-.hero-connect-btn:hover {
-    background: transparent;
-    color: #c084fc;
-    border-color: #c084fc;
-    box-shadow: 0 0 28px rgba(168, 85, 247, 0.7);
-    transform: translateY(-2px);
-}
-
-.btn-icon {
-    font-size: 16px;
-}
-
-.hero-projects-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 13px 24px;
-    background: rgba(30, 27, 75, 0.65);
-    color: #e2e8f0;
-    border: 1px solid rgba(168, 85, 247, 0.35);
-    border-radius: 25px;
-    font-size: 15px;
+    border: none;
+    border-radius: 9999px;
+    font-size: 14.5px;
     font-weight: 600;
     font-family: 'Plus Jakarta Sans', sans-serif;
     cursor: pointer;
-    text-decoration: none;
-    transition: all 0.25s ease;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 28px rgba(249, 115, 22, 0.28);
 }
 
-.hero-projects-btn:hover {
-    border-color: #38bdf8;
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.12);
+.hero-connect-btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
+    box-shadow: 0 14px 34px rgba(251, 146, 60, 0.44);
+}
+
+.btn-icon {
+    font-size: 15px;
+}
+
+.hero-projects-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 0;
+    color: #f5f5f4;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.hero-projects-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 100%;
+    height: 1.5px;
+    background: linear-gradient(90deg, #fbbf24, #fb923c, #fb7185);
+    transform: scaleX(0.35);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-projects-link:hover {
+    color: #fde68a;
+}
+
+.hero-projects-link:hover::after {
+    transform: scaleX(1);
 }
 
 .btn-icon-right {
-    font-size: 16px;
-    transition: transform 0.2s ease;
+    font-size: 17px;
+    transition: transform 0.25s ease;
 }
 
-.hero-projects-btn:hover .btn-icon-right {
-    transform: translateX(4px);
+.hero-projects-link:hover .btn-icon-right {
+    transform: translate(3px, -3px);
 }
 
 /* ==========================================================================
-   Right Column: Hero Visual & Floating Chips
+   Right Column: Hero Visual Frame (Rounded Rectangle)
    ========================================================================== */
 
 .righthome {
-    width: 48%;
+    width: 46%;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -227,8 +234,6 @@
     padding: 20px;
 }
 
-
-/* Framed hero image box with continuous revolving border (Rounded Rectangle) */
 .hero-img-box {
     position: relative;
     width: 320px;
@@ -238,72 +243,87 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    padding: 3px;
-    box-shadow: 0 0 35px rgba(168, 85, 247, 0.35), 0 20px 45px rgba(0, 0, 0, 0.6);
+    padding: 2px;
+    background: linear-gradient(145deg, rgba(251, 146, 60, 0.28), rgba(251, 113, 133, 0.16));
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
+    cursor: pointer;
     z-index: 2;
-    animation: heroBoxFloat 6s ease-in-out infinite;
-    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 
 .hero-img-box:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 0 45px rgba(168, 85, 247, 0.5), 0 25px 50px rgba(0, 0, 0, 0.7);
+    transform: translateY(-4px);
+    box-shadow: 0 0 38px rgba(251, 146, 60, 0.24), 0 26px 54px rgba(0, 0, 0, 0.74);
 }
 
-@keyframes heroBoxFloat {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-8px);
-    }
-}
-
-/* Continuous revolving gradient border */
-.hero-img-box::before {
-    content: '';
+/* One-time revolving border line triggered on hover or click */
+.hero-revolve-beam {
     position: absolute;
     width: 200%;
     height: 200%;
     background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        #a855f7 60deg,
-        #6366f1 120deg,
-        #38bdf8 180deg,
-        #34d399 240deg,
-        #a855f7 300deg,
+        #fb923c 55deg,
+        #fde68a 120deg,
+        #fb7185 185deg,
+        transparent 245deg,
         transparent 360deg
     );
-    animation: rotateBorder 4s linear infinite;
+    animation: revolveOnce 2.6s ease-in-out forwards;
+    pointer-events: none;
 }
 
-/* Ambient glow behind revolving border */
-.hero-img-box::after {
-    content: '';
+.hero-revolve-glow {
     position: absolute;
     inset: -6px;
     border-radius: 28px;
     background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        #a855f7 70deg,
-        #38bdf8 140deg,
-        #34d399 220deg,
+        #fb923c 65deg,
+        #fbbf24 130deg,
+        #fb7185 195deg,
+        transparent 255deg,
         transparent 360deg
     );
-    filter: blur(20px);
-    opacity: 0.55;
-    animation: rotateBorder 4s linear infinite;
+    filter: blur(22px);
+    animation: revolveGlowOnce 2.6s ease-in-out forwards;
+    pointer-events: none;
     z-index: 0;
 }
 
-@keyframes rotateBorder {
+@keyframes revolveOnce {
     0% {
         transform: rotate(0deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    82% {
+        opacity: 1;
     }
     100% {
         transform: rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes revolveGlowOnce {
+    0% {
+        transform: rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.48;
+    }
+    80% {
+        opacity: 0.45;
+    }
+    100% {
+        transform: rotate(360deg);
+        opacity: 0;
     }
 }
 
@@ -311,8 +331,8 @@
     position: relative;
     width: 100%;
     height: 100%;
-    background: linear-gradient(145deg, #091a38, #050e20);
-    border-radius: 25px;
+    background: radial-gradient(circle at 50% 35%, #231920 0%, #120f16 58%, #09090b 100%);
+    border-radius: 25.5px;
     overflow: hidden;
     display: flex;
     align-items: flex-end;
@@ -334,7 +354,7 @@
     height: auto;
     object-fit: contain;
     object-position: bottom center;
-    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.55));
     transition: transform 0.4s ease;
 }
 
@@ -344,7 +364,7 @@
 
 /* ==========================================================================
    Responsive Breakpoints
-   ========================================================================= */
+   ========================================================================== */
 
 @media (max-width: 950px) {
     .lefthome {
@@ -361,9 +381,9 @@
     #home {
         min-height: 100vh;
         height: auto;
-        padding-top: 75px; /* compact navbar clearance */
+        padding-top: 75px;
         padding-bottom: 50px;
-        flex-direction: column-reverse; /* image on top, text below */
+        flex-direction: column-reverse;
         justify-content: flex-start;
         align-items: center;
         gap: 24px;
@@ -386,7 +406,7 @@
     }
 
     .hero-img-inner {
-        border-radius: 19px;
+        border-radius: 19.5px;
     }
 
     .hero-img-inner img {
@@ -408,8 +428,12 @@
         text-align: center;
     }
 
-    .hero-status-pill {
+    .hero-status-line {
         margin: 0 auto;
+    }
+
+    .hero-subgreeting {
+        font-size: 12.5px;
     }
 
     .hero-name {
@@ -420,8 +444,14 @@
         justify-content: center;
     }
 
+    .hero-description {
+        padding-left: 0;
+        border-left: none;
+    }
+
     .hero-cta-group {
         justify-content: center;
+        gap: 20px;
     }
 }
 
@@ -433,6 +463,6 @@
     }
 
     .hero-img-inner {
-        border-radius: 15px;
+        border-radius: 15.5px;
     }
 }

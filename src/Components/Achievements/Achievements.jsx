@@ -4,7 +4,6 @@ import aws from '../../assets/AWS.png'
 import dbms from '../../assets/DBMS.png'
 import softskills from '../../assets/Softskills.png'
 import ibm from '../../assets/IBM.png'
-import Particles from '../Particles/Particles'
 import { FaTrophy, FaAws } from 'react-icons/fa6'
 import {
   FiAward,
@@ -32,149 +31,122 @@ function Achievements() {
   const certificates = [
     {
       id: 'aws',
-      title: 'AWS Academy Graduate - Generative AI Foundations',
-      issuer: 'Amazon Web Services Training & Certification',
+      title: 'AWS Academy Graduate — Generative AI Foundations',
+      issuer: 'Amazon Web Services',
       issuerTag: 'AWS Academy',
-      badgeClass: 'badge-aws',
+      accentClass: 'accent-aws',
       icon: <FaAws className="cert-brand-icon icon-aws" />,
       img: aws,
-      skills: ['Generative AI', 'Cloud Foundation', 'Prompt Engg'],
     },
     {
       id: 'dbms',
       title: 'Database Management Systems (DBMS)',
-      issuer: 'Infosys Springboard Learning Platform',
+      issuer: 'Infosys Springboard',
       issuerTag: 'Infosys Springboard',
-      badgeClass: 'badge-infosys',
+      accentClass: 'accent-infosys',
       icon: <FiDatabase className="cert-brand-icon icon-infosys" />,
       img: dbms,
-      skills: ['SQL', 'Relational DB', 'Data Modeling'],
     },
     {
       id: 'ibm',
       title: 'AI Powered Placement Assistant Certification',
-      issuer: 'IBM SkillsBuild & Edunet Initiative',
+      issuer: 'IBM SkillsBuild & Edunet',
       issuerTag: 'IBM SkillsBuild',
-      badgeClass: 'badge-ibm',
+      accentClass: 'accent-ibm',
       icon: <TbBrain className="cert-brand-icon icon-ibm" />,
       img: ibm,
-      skills: ['AI Assistant', 'Machine Learning', 'Problem Solving'],
     },
     {
       id: 'softskills',
       title: 'Soft Skills & Professional Development',
-      issuer: 'Corporate Readiness & Communication Cell',
+      issuer: 'Communication & Leadership Cell',
       issuerTag: 'Soft Skills',
-      badgeClass: 'badge-softskills',
+      accentClass: 'accent-softskills',
       icon: <FiUsers className="cert-brand-icon icon-softskills" />,
       img: softskills,
-      skills: ['Leadership', 'Communication', 'Teamwork'],
     },
   ]
 
   return (
     <section id="achievements">
-      <Particles />
-
-      <div className="achievements-header">
-        <h2>My Achievements</h2>
-        <p className="achievements-subtitle">Milestones, Grants &amp; Recognized Certifications</p>
-      </div>
-
       <div className="achievements-container">
-        {/* Featured Milestone Card: Seed Fund Grant */}
-        <div className="grant-card">
-          <div className="grant-badge-row">
-            <span className="grant-badge">
-              <FaTrophy className="trophy-icon" /> Major Milestone
+        <div className="achievements-header">
+          <span className="section-eyebrow">MILESTONES &amp; CREDENTIALS</span>
+          <h2>Achievements &amp; Certifications</h2>
+        </div>
+
+        {/* Compact Open Grant Spotlight */}
+        <div className="grant-spotlight">
+          <div className="grant-stat-col">
+            <span className="grant-eyebrow">
+              <FaTrophy className="trophy-icon" /> SEED GRANT
             </span>
-            <span className="grant-amount-pill">₹25,000 INR Granted</span>
+            <div className="grant-figure">₹25,000</div>
           </div>
 
-          <div className="grant-body">
-            <div className="grant-icon-wrapper">
-              <FaTrophy className="grant-main-icon" />
-            </div>
-
-            <div className="grant-details">
-              <h3 className="grant-title">Seed Fund Granted for AI-Based Project</h3>
-              <h4 className="grant-issuer">Awarded by College Innovation &amp; Research Initiative</h4>
-              <p className="grant-desc">
-                Received institutional seed funding of ₹25,000 INR to architect, develop, and
-                deploy an innovative artificial intelligence technology project solving real-world challenges.
-              </p>
-
-              <div className="grant-tags">
-                <span className="grant-tag">AI Project</span>
-                <span className="grant-tag">Institutional Grant</span>
-                <span className="grant-tag">Seed Funding</span>
-                <span className="grant-tag">R&amp;D</span>
-              </div>
-            </div>
+          <div className="grant-info-col">
+            <h3 className="grant-title">Seed Fund Granted — AI-Based Project</h3>
+            <p className="grant-desc">
+              Institutional R&amp;D grant awarded by the College Innovation Initiative to architect and deploy an AI solution.
+            </p>
+            <p className="grant-inline-tags">
+              AI Project <span className="gold-sep">/</span> Seed Funding <span className="gold-sep">/</span> R&amp;D
+            </p>
           </div>
         </div>
 
-        {/* Certifications Sub-section */}
-        <div className="cert-section-header">
-          <div className="cert-title-row">
-            <FiAward className="cert-header-icon" />
-            <h3>Certifications &amp; Credentials</h3>
+        {/* Compact Certifications Ledger (Zero Serial Numbers) */}
+        <div className="cert-ledger-wrapper">
+          <div className="cert-section-header">
+            <div className="cert-title-row">
+              <FiAward className="cert-header-icon" />
+              <h3>Verified Certifications</h3>
+            </div>
+            <span className="cert-header-hint">Click any row to inspect</span>
           </div>
-          <p className="cert-header-desc">
-            Click on View to inspect verified credential and coursework
-          </p>
-        </div>
 
-        {/* Sleek Typographic Ledger (Option 2 - Linear/Vercel Style, Zero Clunky Divs) */}
-        <div className="cert-ledger">
-          {certificates.map((cert) => (
-            <div
-              key={cert.id}
-              className="cert-ledger-row"
-              onClick={() => setActiveCert(cert)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  setActiveCert(cert)
-                }
-              }}
-              tabIndex={0}
-              role="button"
-              aria-label={`View ${cert.title} certificate`}
-            >
-              {/* Left Column: Metadata & Details */}
-              <div className="ledger-left">
-                <div className="ledger-meta-row">
-                  <span className={`cert-issuer-badge ${cert.badgeClass}`}>
-                    {cert.icon}
-                    <span>{cert.issuerTag}</span>
-                  </span>
-                  <span className="cert-verified-pill">
-                    <FiCheckCircle className="check-icon" /> Verified
-                  </span>
+          <div className="cert-ledger">
+            {certificates.map((cert) => (
+              <div
+                key={cert.id}
+                className="cert-ledger-row"
+                onClick={() => setActiveCert(cert)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault()
+                    setActiveCert(cert)
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-label={`View ${cert.title} certificate`}
+              >
+                <div className={`ledger-icon-mark ${cert.accentClass}`} aria-hidden="true">
+                  {cert.icon}
                 </div>
 
-                <h4 className="ledger-title">{cert.title}</h4>
-                <p className="ledger-issuer">{cert.issuer}</p>
-
-                <div className="ledger-skills">
-                  {cert.skills.map((skill, sIdx) => (
-                    <span key={sIdx} className="ledger-skill-tag">
-                      {skill}
+                <div className="ledger-main">
+                  <h4 className="ledger-title">{cert.title}</h4>
+                  <div className="ledger-meta-row">
+                    <span className={`cert-issuer-inline ${cert.accentClass}`}>
+                      {cert.issuer}
                     </span>
-                  ))}
+                    <span className="meta-dot">•</span>
+                    <span className="cert-verified-inline">
+                      <FiCheckCircle className="check-icon" /> Verified
+                    </span>
+                  </div>
+                </div>
+
+                <div className="ledger-action">
+                  <span className="ledger-view-link">
+                    <span>View</span>
+                    <FiArrowUpRight className="ledger-arrow-icon" />
+                  </span>
                 </div>
               </div>
-
-              {/* Right Column: Sleek Action Trigger */}
-              <div className="ledger-right">
-                <span className="ledger-view-badge">
-                  <span>View</span>
-                  <FiArrowUpRight className="ledger-arrow-icon" />
-                </span>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
 
@@ -217,4 +189,3 @@ function Achievements() {
 }
 
 export default Achievements
-

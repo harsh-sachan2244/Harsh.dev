@@ -17,17 +17,13 @@ import {
 import {
   FaJava,
   FaGraduationCap,
-  FaCalendarDays,
   FaHtml5,
 } from 'react-icons/fa6'
 import {
   FiBriefcase,
-  FiGlobe,
-  FiCalendar,
 } from 'react-icons/fi'
 import { VscVscode } from 'react-icons/vsc'
 import './About.css'
-import Particles from '../Particles/Particles'
 
 const skillsList = [
   { name: 'React', icon: SiReact, color: '#61dafb' },
@@ -40,9 +36,9 @@ const skillsList = [
   { name: 'MongoDB', icon: SiMongodb, color: '#22c55e' },
   { name: 'MySQL', icon: SiMysql, color: '#0284c7' },
   { name: 'Express.js', icon: SiExpress, color: '#e2e8f0' },
-  { name: 'Figma', icon: SiFigma, color: '#a855f7' },
+  { name: 'Figma', icon: SiFigma, color: '#fb7185' },
   { name: 'Git', icon: SiGit, color: '#f43f5e' },
-  { name: 'GitHub', icon: SiGithub, color: '#f1f5f9' },
+  { name: 'GitHub', icon: SiGithub, color: '#fafaf9' },
   { name: 'VS Code', icon: VscVscode, color: '#3b82f6' },
   { name: 'HTML5', icon: FaHtml5, color: '#ea580c' },
   { name: 'LeetCode', icon: SiLeetcode, color: '#f59e0b' },
@@ -50,129 +46,103 @@ const skillsList = [
 
 function About() {
   return (
-    <div id="about">
-      <Particles />
-
+    <section id="about">
       <div className="about-container">
-        {/* Top Header Section */}
-        <div className="about-header-section">
-          <div className="about-badge">
-            <span className="badge-pulse-dot"></span>
-            <span>// PROFILE & BACKGROUND</span>
-          </div>
-
-          <h2 className="about-main-title">
-            Architecting Scalable Systems & AI Solutions
-          </h2>
-
-          <p className="about-bio">
-            I'm a Computer Science & Engineering (AI) student passionate about developing intelligent,
-            resilient software systems and high-performance digital products. I thrive at the nexus
-            of robust backend architectures, sleek user interfaces, and algorithmic problem-solving.
-          </p>
+        {/* Centered Section Header */}
+        <div className="about-section-header">
+          <span className="section-eyebrow">PROFILE &amp; BACKGROUND</span>
+          <h2 className="about-main-title">About Me</h2>
         </div>
 
-        {/* Main Two-Column Bento Cards */}
-        <div className="about-bento-grid">
-          {/* Card 1: Academic Background */}
-          <div className="about-card edu-bento-card">
-            <div className="card-header-row">
-              <div className="card-icon-box edu-icon-gradient">
+        <div className="about-editorial-split">
+          <div className="about-narrative-col">
+            <h3 className="about-focus-title">
+              Scalable Systems &amp; AI Solutions
+            </h3>
+
+            <p className="about-bio">
+              CSE (AI) student building resilient backend architectures, intuitive web interfaces, and algorithmic solutions.
+            </p>
+
+            <div className="about-metrics-strip">
+              <div className="metric-item">
+                <span className="metric-value">2023–27</span>
+                <span className="metric-label">B.Tech AI</span>
+              </div>
+              <div className="metric-divider" aria-hidden="true"></div>
+              <div className="metric-item">
+                <span className="metric-value">Full Stack</span>
+                <span className="metric-label">MERN &amp; AI</span>
+              </div>
+              <div className="metric-divider" aria-hidden="true"></div>
+              <div className="metric-item">
+                <span className="metric-value">16+</span>
+                <span className="metric-label">Technologies</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Concise Glowing Vertical Spine Timeline */}
+          <div className="about-timeline">
+            <div className="timeline-entry">
+              <div className="timeline-node edu-node" aria-hidden="true">
                 <FaGraduationCap />
               </div>
-              <div className="card-meta">
-                <span className="card-tag">ACADEMIC FOUNDATION</span>
-                <h3 className="card-title">Galgotias College of Eng. & Tech.</h3>
+
+              <div className="timeline-content">
+                <div className="timeline-meta-line">
+                  <span className="timeline-category">EDUCATION</span>
+                  <span className="meta-dot">•</span>
+                  <span className="timeline-period">2023 — 2027</span>
+                  <span className="timeline-live-status">
+                    <span className="status-live-dot"></span> Current
+                  </span>
+                </div>
+
+                <h3 className="timeline-heading">Galgotias College of Eng. &amp; Tech.</h3>
+                <p className="timeline-sub">B.Tech — Computer Science &amp; Eng. (AI)</p>
+                <p className="timeline-inline-tags">
+                  AI <span className="slash-sep">/</span> DSA <span className="slash-sep">/</span> DBMS <span className="slash-sep">/</span> Networks
+                </p>
               </div>
             </div>
 
-            <div className="card-body">
-              <div className="edu-highlight-box">
-                <div className="edu-degree-row">
-                  <span className="degree-name">B.Tech — Computer Science & Eng. (AI)</span>
-                  <span className="degree-specialization">AI Specialization</span>
-                </div>
-
-                <div className="edu-timeline-row">
-                  <span className="edu-years">
-                    <FaCalendarDays className="inline-icon" /> 2023 — 2027
-                  </span>
-                  <span className="edu-status-pill">
-                    <span className="status-live-dot"></span> Current Student
-                  </span>
-                </div>
-              </div>
-
-              <div className="card-chips-group">
-                <span className="bento-chip">Artificial Intelligence</span>
-                <span className="bento-chip">Data Structures & Algorithms</span>
-                <span className="bento-chip">DBMS & SQL</span>
-                <span className="bento-chip">Computer Networks</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 2: Professional Experience */}
-          <div className="about-card exp-bento-card">
-            <div className="card-header-row">
-              <div className="card-icon-box exp-icon-gradient">
+            <div className="timeline-entry">
+              <div className="timeline-node exp-node" aria-hidden="true">
                 <FiBriefcase />
               </div>
-              <div className="card-meta">
-                <span className="card-tag">WORK EXPERIENCE</span>
-                <h3 className="card-title">Full Stack Development Intern</h3>
-              </div>
-            </div>
 
-            <div className="card-body">
-              <div className="exp-company-box">
-                <div className="exp-company-header">
-                  <h4 className="company-name">Kinetrexa Software Private Limited</h4>
-                  <span className="exp-type-tag">Internship</span>
+              <div className="timeline-content">
+                <div className="timeline-meta-line">
+                  <span className="timeline-category exp-cat">EXPERIENCE</span>
+                  <span className="meta-dot">•</span>
+                  <span className="timeline-period">1 Month · Remote</span>
                 </div>
 
-                <div className="exp-meta-row">
-                  <span className="exp-location">
-                    <FiGlobe className="inline-icon" /> Remote
-                  </span>
-                  <span className="exp-duration">
-                    <FiCalendar className="inline-icon" /> 1 Month Term
-                  </span>
-                </div>
-              </div>
-
-              <p className="exp-description">
-                Engineered modular full-stack web components, integrated asynchronous REST APIs, and
-                collaborated on clean, responsive frontend architecture with performance and scalability in mind.
-              </p>
-
-              <div className="card-chips-group">
-                <span className="bento-chip">React.js</span>
-                <span className="bento-chip">Node.js</span>
-                <span className="bento-chip">REST APIs</span>
-                <span className="bento-chip">UI Architecture</span>
+                <h3 className="timeline-heading">Full Stack Development Intern</h3>
+                <p className="timeline-sub">Kinetrexa Software Pvt. Ltd.</p>
+                <p className="timeline-desc">
+                  Built modular React &amp; Node.js components and integrated REST APIs for scalable web interfaces.
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Running Skills Ribbon (Marquee with Two Boundary Lines) */}
+        {/* Running Skills Marquee */}
         <div className="skills-marquee-section">
           <div className="skills-marquee-header">
             <div className="skills-header-left">
               <span className="skills-dot-matrix"></span>
-              <span className="skills-label-gradient">CORE TECHNOLOGIES & TOOLS</span>
+              <span className="skills-label-gradient">TECH STACK</span>
             </div>
-            <span className="skills-count-badge">16+ Skills</span>
+            <span className="skills-count-text">16+ Skills</span>
           </div>
 
-          {/* Top Boundary Line */}
           <div className="skills-marquee-line skills-marquee-line-top"></div>
 
-          {/* Running Marquee Ribbon */}
           <div className="skills-marquee-container">
             <div className="skills-marquee-track">
-              {/* Set 1 */}
               {skillsList.map((skill, index) => (
                 <div key={`skill-1-${index}`} className="skill-pill">
                   <span className="skill-pill-icon" style={{ color: skill.color }}>
@@ -182,7 +152,6 @@ function About() {
                 </div>
               ))}
 
-              {/* Set 2 (Duplicate for infinite seamless loop) */}
               {skillsList.map((skill, index) => (
                 <div key={`skill-2-${index}`} className="skill-pill" aria-hidden="true">
                   <span className="skill-pill-icon" style={{ color: skill.color }}>
@@ -194,11 +163,10 @@ function About() {
             </div>
           </div>
 
-          {/* Bottom Boundary Line */}
           <div className="skills-marquee-line skills-marquee-line-bottom"></div>
         </div>
       </div>
-    </div>
+    </section>
   )
 }
 

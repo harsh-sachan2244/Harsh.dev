@@ -1,5 +1,5 @@
-.hero-background {
-    position: absolute;
+.tech-bg-canvas {
+    position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
@@ -8,247 +8,165 @@
     z-index: 0;
 }
 
-/* Technical Coordinate Grid with Matrix Intersection Nodes */
-.tech-grid {
+.ambient-spotlight {
     position: absolute;
     inset: 0;
-    background-image: 
-        /* Major tech grid coordinate lines */
-        linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
-        /* Precision coordinate intersection cross-points */
-        radial-gradient(circle at 1px 1px, rgba(101, 199, 247, 0.28) 1.2px, transparent 1.2px);
-    background-size: 46px 46px, 46px 46px, 46px 46px;
-    mask-image: radial-gradient(
-        ellipse 95% 85% at 50% 50%,
-        black 45%,
-        rgba(0, 0, 0, 0.7) 78%,
-        transparent 100%
+    background: radial-gradient(
+        ellipse 80% 55% at 50% 10%,
+        rgba(251, 146, 60, 0.055) 0%,
+        rgba(225, 29, 72, 0.028) 45%,
+        transparent 75%
     );
-    opacity: 0.85;
-}
-
-/* Subtle Technical Horizontal Radar Scan Beam */
-.tech-scan-line {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 1.5px;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(56, 189, 248, 0.08) 20%,
-        rgba(101, 199, 247, 0.45) 50%,
-        rgba(56, 189, 248, 0.08) 80%,
-        transparent 100%
-    );
-    box-shadow: 0 0 12px rgba(101, 199, 247, 0.35);
-    animation: techScan 14s linear infinite;
-    opacity: 0.7;
     pointer-events: none;
 }
 
-@keyframes techScan {
-    0% {
-        top: -4%;
-        opacity: 0;
-    }
-    15% {
-        opacity: 0.75;
-    }
-    85% {
-        opacity: 0.75;
-    }
-    100% {
-        top: 104%;
-        opacity: 0;
-    }
-}
+/* ==========================================================================
+   Low-Visibility Floating Technology Symbols
+   ========================================================================== */
 
-.particle {
+.floating-tech-layer {
     position: absolute;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #65c7f7;
-    box-shadow:
-        0 0 6px #65c7f7,
-        0 0 14px rgba(101, 199, 247, 0.6);
-    opacity: 0.5;
-    animation: particleFloat 6s ease-in-out infinite;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
 }
 
-@keyframes particleFloat {
-    0% {
-        transform: translate(0, 0);
-        opacity: 0.25;
+.tech-sym {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(254, 243, 199, 0.065);
+    will-change: transform;
+    user-select: none;
+}
+
+@keyframes techFloatA {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(-6deg);
     }
     50% {
-        transform: translate(12px, -20px);
-        opacity: 0.8;
-    }
-    100% {
-        transform: translate(0, 0);
-        opacity: 0.25;
+        transform: translate3d(22px, -30px, 0) rotate(9deg);
     }
 }
 
-.p1 {
-    top: 15%;
-    left: 12%;
-    animation-delay: -2s;
+@keyframes techFloatB {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(6deg);
+    }
+    50% {
+        transform: translate3d(-24px, -26px, 0) rotate(-9deg);
+    }
 }
 
-.p2 {
-    top: 28%;
-    left: 42%;
-    animation-duration: 8s;
+@keyframes techFloatC {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(18px, 28px, 0) rotate(11deg);
+    }
 }
 
-.p3 {
-    top: 12%;
-    right: 32%;
-    animation-delay: -4s;
-}
+/* Distributed Across Viewport with Low Visibility & Varied Scale */
+.sym-1  { top: 10%; left: 7%;   font-size: 46px; color: rgba(251, 146, 60, 0.07);  animation: techFloatA 10s ease-in-out infinite; }
+.sym-2  { top: 16%; left: 32%;  font-size: 34px; color: rgba(254, 243, 199, 0.05); animation: techFloatB 12s ease-in-out infinite -2s; }
+.sym-3  { top: 12%; right: 26%; font-size: 38px; color: rgba(251, 191, 36, 0.055); animation: techFloatC 11s ease-in-out infinite -4s; }
+.sym-4  { top: 20%; right: 8%;  font-size: 48px; color: rgba(251, 146, 60, 0.06);  animation: techFloatA 13s ease-in-out infinite -6s; }
 
-.p4 {
-    top: 40%;
-    right: 8%;
-    animation-duration: 7s;
-}
+.sym-5  { top: 38%; left: 16%;  font-size: 52px; color: rgba(251, 113, 133, 0.065); animation: techFloatB 11.5s ease-in-out infinite -3s; }
+.sym-6  { top: 34%; left: 48%;  font-size: 32px; color: rgba(254, 243, 199, 0.045); animation: techFloatC 10.5s ease-in-out infinite -7s; }
+.sym-7  { top: 44%; right: 18%; font-size: 42px; color: rgba(251, 146, 60, 0.055); animation: techFloatA 12.5s ease-in-out infinite -1.5s; }
+.sym-8  { top: 52%; left: 5%;   font-size: 40px; color: rgba(254, 243, 199, 0.05); animation: techFloatC 13.5s ease-in-out infinite -4.5s; }
 
-.p5 {
-    bottom: 20%;
-    left: 8%;
-    animation-delay: -3s;
-}
+.sym-9  { top: 60%; left: 34%;  font-size: 36px; color: rgba(251, 146, 60, 0.055); animation: techFloatB 9.5s ease-in-out infinite -3.5s; }
+.sym-10 { top: 64%; right: 34%; font-size: 44px; color: rgba(254, 243, 199, 0.05); animation: techFloatA 12s ease-in-out infinite -8s; }
+.sym-11 { top: 72%; right: 8%;  font-size: 46px; color: rgba(251, 113, 133, 0.06); animation: techFloatC 10.5s ease-in-out infinite -5s; }
+.sym-12 { top: 78%; left: 14%;  font-size: 38px; color: rgba(254, 243, 199, 0.05); animation: techFloatA 13s ease-in-out infinite -1s; }
 
-.p6 {
-    bottom: 12%;
-    left: 38%;
-    animation-duration: 9s;
-}
+.sym-13 { bottom: 8%; left: 28%;  font-size: 34px; color: rgba(251, 191, 36, 0.055); animation: techFloatB 11s ease-in-out infinite -6.5s; }
+.sym-14 { bottom: 12%; right: 24%; font-size: 44px; color: rgba(254, 243, 199, 0.05); animation: techFloatC 11.5s ease-in-out infinite -4s; }
+.sym-15 { top: 28%; right: 40%;   font-size: 30px; color: rgba(251, 146, 60, 0.045); animation: techFloatB 14s ease-in-out infinite -9s; }
+.sym-16 { bottom: 6%; right: 6%;  font-size: 40px; color: rgba(254, 243, 199, 0.045); animation: techFloatA 12.5s ease-in-out infinite -2s; }
 
-.p7 {
-    bottom: 30%;
-    right: 10%;
-    animation-delay: -5s;
-}
-
-.p8 {
-    top: 65%;
-    left: 28%;
-    animation-duration: 7s;
-}
-
-.p9 {
-    top: 75%;
-    right: 35%;
-    animation-delay: -2s;
-}
-
-.p10 {
-    top: 22%;
-    right: 5%;
-    animation-duration: 10s;
-}
-
+/* Ambient Aurora Glow Orbs */
 .glow-orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
+    filter: blur(110px);
     pointer-events: none;
 }
 
 .orb1 {
-    width: 320px;
-    height: 320px;
-    top: 15%;
-    left: -120px;
-    background: rgba(0, 82, 212, 0.14);
-    animation: orbMove1 14s ease-in-out infinite;
+    width: 380px;
+    height: 380px;
+    top: 8%;
+    left: -140px;
+    background: rgba(249, 115, 22, 0.085);
+    animation: orbMove1 16s ease-in-out infinite;
 }
 
 .orb2 {
-    width: 380px;
-    height: 380px;
-    right: -140px;
-    bottom: 5%;
-    background: rgba(101, 199, 247, 0.12);
-    animation: orbMove2 16s ease-in-out infinite;
+    width: 420px;
+    height: 420px;
+    right: -150px;
+    bottom: 2%;
+    background: rgba(225, 29, 72, 0.07);
+    animation: orbMove2 18s ease-in-out infinite;
 }
 
 .orb3 {
-    width: 280px;
-    height: 280px;
-    left: 45%;
-    top: -80px;
-    background: rgba(99, 102, 241, 0.08);
-    animation: orbMove3 20s ease-in-out infinite;
+    width: 300px;
+    height: 300px;
+    left: 48%;
+    top: -100px;
+    background: rgba(251, 191, 36, 0.055);
+    animation: orbMove3 22s ease-in-out infinite;
 }
 
 @keyframes orbMove1 {
-    0% {
-        transform: translate(0, 0);
-    }
-    50% {
-        transform: translate(60px, 40px);
-    }
-    100% {
-        transform: translate(0, 0);
-    }
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(65px, 45px); }
+    100% { transform: translate(0, 0); }
 }
 
 @keyframes orbMove2 {
-    0% {
-        transform: translate(0, 0);
-    }
-    50% {
-        transform: translate(-50px, -40px);
-    }
-    100% {
-        transform: translate(0, 0);
-    }
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(-55px, -45px); }
+    100% { transform: translate(0, 0); }
 }
 
 @keyframes orbMove3 {
-    0% {
-        transform: translate(0, 0);
-    }
-    50% {
-        transform: translate(40px, 60px);
-    }
-    100% {
-        transform: translate(0, 0);
-    }
+    0% { transform: translate(0, 0); }
+    50% { transform: translate(45px, 65px); }
+    100% { transform: translate(0, 0); }
 }
 
 @media (max-width: 750px) {
-    .tech-grid {
-        background-size: 32px 32px, 32px 32px, 32px 32px;
-        opacity: 0.7;
+    .tech-hide-sm {
+        display: none;
     }
 
-    .particle {
-        width: 3px;
-        height: 3px;
+    .tech-sym {
+        opacity: 0.75;
+        transform: scale(0.78);
     }
 
     .orb1 {
-        width: 200px;
-        height: 200px;
-        left: -80px;
+        width: 220px;
+        height: 220px;
+        left: -90px;
     }
 
     .orb2 {
-        width: 240px;
-        height: 240px;
-        right: -90px;
+        width: 250px;
+        height: 250px;
+        right: -100px;
     }
 
     .orb3 {
-        width: 180px;
-        height: 180px;
+        width: 190px;
+        height: 190px;
     }
 }

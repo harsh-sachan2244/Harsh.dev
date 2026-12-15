@@ -6,10 +6,12 @@ import Achievements from './Components/Achievements/Achievements'
 import Projects from './Components/Projects/Projects'
 import Contact from './Components/Contact/Contact'
 import ScrollToTop from './Components/ScrollToTop/ScrollToTop'
+import Particles from './Components/Particles/Particles'
 
 function App() {
   return (
     <>
+      <Particles />
       <Nav />
       <Home />
       <About />
